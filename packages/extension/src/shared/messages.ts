@@ -1,0 +1,43 @@
+import type {
+  CurrencyCode, SwapBuildRequest, SwapBuildResponse, SwapQuoteRequest, SwapQuoteResponse, TokenCardData,
+} from "@app/shared";
+
+export interface ExtensionSettings {
+  enabled: boolean;
+  currency: CurrencyCode;
+  proxyUrl: string;
+}
+
+export type BackgroundRequest =
+  | { type: "LOOKUP"; kind: "cashtag" | "address"; q: string; currency?: CurrencyCode; postAddress?: string }
+  | { type: "SWAP_QUOTE"; request: SwapQuoteRequest }
+  | { type: "SWAP_BUILD"; request: SwapBuildRequest }
+  | { type: "HEALTH_CHECK" }
+  | { type: "GET_SETTINGS" }
+  | { type: "SET_SETTINGS"; settings: Partial<ExtensionSettings> };
+
+export interface BackgroundData {
+  LOOKUP: TokenCardData;
+  SWAP_QUOTE: SwapQuoteResponse;
+  SWAP_BUILD: SwapBuildResponse;
+  HEALTH_CHECK: { ok: true };
+  GET_SETTINGS: ExtensionSettings;
+  SET_SETTINGS: ExtensionSettings;
+}
+
+export type BackgroundResponse<T> = { ok: true; data: T } | { ok: false; error: string; status?: number };
+
+export interface WalletInfo {
+  id: string;
+  name: string;
+  icon?: string;
+  kind: "standard" | "legacy";
+}
+
+export async function sendBackground<T extends BackgroundRequest>(request: T): Promise<BackgroundResponse<BackgroundData[T["type"]]>> {
+  try {
+    return await chrome.runtime.sendMessage(request) ?? { ok: false, error: "Readout did not respond." };
+  } catch {
+    return { ok: false, error: "Readout is unavailable. Reload and try again." };
+  }
+}

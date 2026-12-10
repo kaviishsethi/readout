@@ -1,0 +1,9 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "jsx": "react-jsx",
+    "paths": { "@app/shared": ["../shared/src/index.ts"] },
+    "types": ["chrome", "vitest/globals", "vite/client"]
+  },
+  "include": ["src"]
+}

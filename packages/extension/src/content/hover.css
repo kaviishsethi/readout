@@ -1,0 +1,26 @@
+:host {
+  all: initial;
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2147483647;
+}
+
+.readout-card {
+  box-sizing: border-box;
+  position: fixed;
+  overflow: auto;
+  overflow-wrap: anywhere;
+  pointer-events: auto;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: #fff;
+  color: #18212a;
+  box-shadow: 0 4px 24px rgb(0 0 0 / 24%);
+  font: 14px / 1.45 system-ui, sans-serif;
+}
+
+.readout-card[data-theme="dim"] { background: #15202b; color: #f0f4f8; }
+.readout-card[data-theme="dark"] { background: #16181c; color: #f0f4f8; }
+.readout-card p { margin: 6px 0 0; }
+.readout-card small { display: block; margin-top: 8px; }

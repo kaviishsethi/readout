@@ -1,0 +1,29 @@
+{
+  "name": "@app/extension",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@app/shared": "0.0.0",
+    "@solana/web3.js": "^1.98.4",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "clsx": "^2.1.1"
+  },
+  "devDependencies": {
+    "vite": "^8.0.0",
+    "@vitejs/plugin-react": "^6.0.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@types/chrome": "^0.1.0",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2",
+    "jsdom": "^29.0.0",
+    "@testing-library/react": "^16.3.0"
+  }
+}

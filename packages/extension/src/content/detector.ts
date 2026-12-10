@@ -1,0 +1,198 @@
+import { extractSolanaAddresses, extractSolanaAddressFromUrl, isValidSolanaAddress } from "@app/shared";
+
+export interface HoverTarget {
+  element: HTMLElement;
+  kind: "cashtag" | "address";
+  query: string;
+  postAddress: string | null;
+}
+
+const tweetText = '[data-testid="tweetText"]';
+const cashtagLinks = 'a[href*="/search?q=%24"], [data-testid="tweetText"] a';
+const targetSelector = '[data-readout-target][data-readout-query]';
+const skipText = 'a, input, textarea, [contenteditable], script, style, [data-readout-target]';
+const wrappedText = new WeakSet<HTMLElement>();
+
+function select(root: ParentNode, selector: string): Element[] {
+  const descendants = [...root.querySelectorAll(selector)];
+  return root instanceof Element && root.matches(selector) ? [root, ...descendants] : descendants;
+}
+
+export function scanRoot(root: ParentNode): void {
+  for (const anchor of select(root, cashtagLinks + ', a[data-readout-target="cashtag"]')) {
+    const text = anchor.textContent?.trim() ?? "";
+    if (/^\$[a-z][a-z0-9]{1,9}$/i.test(text) && anchor.matches(cashtagLinks)) {
+      const query = text.slice(1).toUpperCase();
+      if (anchor.getAttribute("data-readout-target") !== "cashtag") anchor.setAttribute("data-readout-target", "cashtag");
+      if (anchor.getAttribute("data-readout-query") !== query) anchor.setAttribute("data-readout-query", query);
+    } else {
+      anchor.removeAttribute("data-readout-target");
+      anchor.removeAttribute("data-readout-query");
+    }
+  }
+
+  const containers = root instanceof Element && root.closest(tweetText) ? [root] : select(root, tweetText);
+  for (const container of containers) {
+    const doc = container.ownerDocument;
+    const walker = doc.createTreeWalker(container, NodeFilter.SHOW_TEXT, {
+      acceptNode(node) {
+        const parent = node.parentElement;
+        return parent && !wrappedText.has(parent) && !parent.closest(skipText)
+          ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
+      },
+    });
+    const nodes: Text[] = [];
+    for (let node = walker.nextNode(); node; node = walker.nextNode()) nodes.push(node as Text);
+    for (const node of nodes) {
+      const fragment = doc.createDocumentFragment();
+      let end = 0;
+      for (const { 0: word, index } of node.data.matchAll(/[\p{L}\p{N}_]+/gu)) {
+        if (!isValidSolanaAddress(word)) continue;
+        fragment.append(node.data.slice(end, index));
+        const span = doc.createElement("span");
+        span.dataset.readoutTarget = "address";
+        span.dataset.readoutQuery = word;
+        span.style.cssText = "text-decoration: underline dotted; text-underline-offset: 3px; cursor: help;";
+        span.textContent = word;
+        span.tabIndex = 0;
+        wrappedText.add(span);
+        fragment.append(span);
+        end = index + word.length;
+      }
+      if (end) {
+        fragment.append(node.data.slice(end));
+        node.replaceWith(fragment);
+      }
+    }
+  }
+}
+
+export function getPostAddress(triggerEl: Element): string | null {
+  const tweet = triggerEl.closest('article[data-testid="tweet"]') ?? triggerEl.closest(tweetText);
+  if (!tweet) return null;
+  const walker = tweet.ownerDocument.createTreeWalker(tweet, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT);
+  for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+    if (node instanceof HTMLAnchorElement) {
+      const linked = extractSolanaAddressFromUrl(node.href);
+      if (linked) return linked;
+    } else if (node instanceof Text) {
+      const address = extractSolanaAddresses(node.data)[0];
+      if (address) return address;
+    }
+  }
+  return extractSolanaAddresses(tweet.textContent ?? "")[0] ?? null;
+}
+
+export function observeTimeline(onHoverIntent: (target: HoverTarget) => void, onLeaveIntent: () => void) {
+  scanRoot(document);
+  const observer = new MutationObserver(records => {
+    const roots = new Set<ParentNode>();
+    for (const record of records) {
+      const element = record.target instanceof Element ? record.target : record.target.parentElement;
+      const context = element?.closest(tweetText) ?? element?.closest("a");
+      if (context && !context.closest("#readout-hover-root")) roots.add(context);
+      if (record.type === "attributes" && element && !context) roots.add(element);
+      for (const node of record.addedNodes) {
+        if (node instanceof HTMLElement && !wrappedText.has(node) && !node.closest("#readout-hover-root")) {
+          roots.add(node);
+        }
+      }
+    }
+    for (const root of roots) if (root instanceof Element && root.isConnected) scanRoot(root);
+    if (current && !current.isConnected) closeNow();
+  });
+  observer.observe(document.documentElement, {
+    subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ["href", "data-testid"],
+  });
+
+  let openTimer: ReturnType<typeof setTimeout> | undefined;
+  let closeTimer: ReturnType<typeof setTimeout> | undefined;
+  let current: HTMLElement | null = null;
+  let open = false;
+  let initialPosition = { x: 0, y: 0 };
+
+  function cancelClose() {
+    clearTimeout(closeTimer);
+  }
+
+  function closeNow() {
+    cancelClose();
+    clearTimeout(openTimer);
+    current = null;
+    if (open) {
+      open = false;
+      onLeaveIntent();
+    }
+  }
+
+  function scheduleClose() {
+    clearTimeout(openTimer);
+    cancelClose();
+    closeTimer = setTimeout(closeNow, 180);
+  }
+
+  function enter(event: FocusEvent | PointerEvent) {
+    const element = event.target instanceof HTMLElement ? event.target.closest<HTMLElement>(targetSelector) : null;
+    if (!element || (event.type === "pointerenter" && element !== event.target)) return;
+    cancelClose();
+    if (current === element && open) return;
+    closeNow();
+    current = element;
+    initialPosition = element.getBoundingClientRect();
+    openTimer = setTimeout(() => {
+      const { readoutTarget: kind, readoutQuery: query } = element.dataset;
+      if (!element.isConnected || !query || (kind !== "cashtag" && kind !== "address")) return;
+      open = true;
+      onHoverIntent({ element, query, kind, postAddress: getPostAddress(element) });
+    }, 220);
+  }
+
+  function insideCard(event: Event): boolean {
+    return event.composedPath().some(node => node instanceof HTMLElement && node.id === "readout-hover-root");
+  }
+
+  function leave(event: FocusEvent | PointerEvent) {
+    if (!current || !(event.target instanceof Node) || !current.contains(event.target)) return;
+    if (event.type === "pointerleave" && event.target !== current) return;
+    if (event.relatedTarget instanceof Node && current.contains(event.relatedTarget)) return;
+    scheduleClose();
+  }
+
+  function pointerDown(event: PointerEvent) {
+    if (!insideCard(event) && !(event.target instanceof Node && current?.contains(event.target))) closeNow();
+  }
+
+  function keyDown(event: KeyboardEvent) {
+    if (event.key === "Escape") closeNow();
+  }
+
+  function scroll() {
+    if (!current) return;
+    const { x, y } = current.getBoundingClientRect();
+    if (Math.hypot(x - initialPosition.x, y - initialPosition.y) > 80) closeNow();
+  }
+
+  document.addEventListener("pointerenter", enter, true);
+  document.addEventListener("pointerleave", leave, true);
+  document.addEventListener("focusin", enter);
+  document.addEventListener("focusout", leave);
+  document.addEventListener("pointerdown", pointerDown, true);
+  document.addEventListener("keydown", keyDown, true);
+  window.addEventListener("scroll", scroll, true);
+  return {
+    destroy() {
+      observer.disconnect();
+      closeNow();
+      document.removeEventListener("pointerenter", enter, true);
+      document.removeEventListener("pointerleave", leave, true);
+      document.removeEventListener("focusin", enter);
+      document.removeEventListener("focusout", leave);
+      document.removeEventListener("pointerdown", pointerDown, true);
+      document.removeEventListener("keydown", keyDown, true);
+      window.removeEventListener("scroll", scroll, true);
+    },
+    cancelClose,
+    scheduleClose,
+    closeNow,
+  };
+}
