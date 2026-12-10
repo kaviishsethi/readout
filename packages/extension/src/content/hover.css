@@ -400,7 +400,8 @@ button.chip { cursor: copy; }
 .detail-label {
   display: flex;
   align-items: center;
-  gap: 6px;
+  flex-wrap: wrap;
+  gap: 2px 10px;
   font-size: 13px;
   font-weight: 600;
   line-height: 18px;
