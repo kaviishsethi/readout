@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "build": "node scripts/build.mjs",
+    "build:sandbox": "node scripts/build-sandbox.mjs",
     "typecheck": "tsc --noEmit",
     "test": "vitest run"
   },

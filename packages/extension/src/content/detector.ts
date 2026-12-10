@@ -109,6 +109,7 @@ export function observeTimeline(onHoverIntent: (target: HoverTarget) => void, on
   let closeTimer: ReturnType<typeof setTimeout> | undefined;
   let current: HTMLElement | null = null;
   let open = false;
+  let pinned = false;
   let initialPosition = { x: 0, y: 0 };
 
   function cancelClose() {
@@ -119,6 +120,7 @@ export function observeTimeline(onHoverIntent: (target: HoverTarget) => void, on
     cancelClose();
     clearTimeout(openTimer);
     current = null;
+    pinned = false;
     if (open) {
       open = false;
       onLeaveIntent();
@@ -126,6 +128,7 @@ export function observeTimeline(onHoverIntent: (target: HoverTarget) => void, on
   }
 
   function scheduleClose() {
+    if (pinned) return;
     clearTimeout(openTimer);
     cancelClose();
     closeTimer = setTimeout(closeNow, 180);
@@ -135,6 +138,7 @@ export function observeTimeline(onHoverIntent: (target: HoverTarget) => void, on
     const element = event.target instanceof HTMLElement ? event.target.closest<HTMLElement>(targetSelector) : null;
     if (!element || (event.type === "pointerenter" && element !== event.target)) return;
     cancelClose();
+    if (pinned) return;
     if (current === element && open) return;
     closeNow();
     current = element;
@@ -167,7 +171,7 @@ export function observeTimeline(onHoverIntent: (target: HoverTarget) => void, on
   }
 
   function scroll() {
-    if (!current) return;
+    if (!current || pinned) return;
     const { x, y } = current.getBoundingClientRect();
     if (Math.hypot(x - initialPosition.x, y - initialPosition.y) > 80) closeNow();
   }
@@ -194,5 +198,10 @@ export function observeTimeline(onHoverIntent: (target: HoverTarget) => void, on
     cancelClose,
     scheduleClose,
     closeNow,
+    /** While pinned (a swap is open), only Escape, a click outside or an explicit close dismisses the card. */
+    setPinned(next: boolean) {
+      pinned = next && open;
+      if (pinned) cancelClose();
+    },
   };
 }

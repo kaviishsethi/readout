@@ -10,3 +10,4 @@ coverage/
 .playwright/
 brand/previews/
 screenshots/
+sandbox-dist/
