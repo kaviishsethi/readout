@@ -3,6 +3,8 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { getPostAddress, observeTimeline, scanRoot } from "../content/detector";
 
 const address = "So11111111111111111111111111111111111111112";
+const smartCallMint = "8H6ab2dcyzsVskP3LK6q5eQrX9q7N2eVW2bvivxapump";
+const quotedMint = "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v";
 function tweet(html: string) {
   document.body.innerHTML = `<article data-testid="tweet"><div data-testid="tweetText">${html}</div></article>`;
   return document.querySelector<HTMLElement>('[data-testid="tweetText"]')!;
@@ -47,6 +49,48 @@ describe("timeline detection", () => {
     `<a href="https://pump.fun/coin/${address}">Pump</a>`])("finds the post address in %s", context => {
     const root = tweet(`<a>$BONK</a> ${context}`);
     expect(getPostAddress(root.querySelector("a")!)).toBe(address);
+  });
+
+  it("extracts Smart Cashtag mints from absolute and relative X search URLs", () => {
+    const queryHref = `/search?q=%24call%20OR%20solana%3A${smartCallMint}`;
+    const inTweet = tweet(`<a href="https://x.com${queryHref}">$call</a>`);
+    expect(getPostAddress(inTweet.querySelector("a")!)).toBe(smartCallMint);
+
+    const relativeInTweet = tweet(`<a href="${queryHref}">$call</a>`);
+    expect(getPostAddress(relativeInTweet.querySelector("a")!)).toBe(smartCallMint);
+
+    document.body.innerHTML = `<a href="/search?q=(%24call%20OR%20solana%3A${smartCallMint})">$call</a>`;
+    scanRoot(document.body);
+    const standalone = document.body.querySelector("a")!;
+    expect(standalone.dataset.readoutTarget).toBe("cashtag");
+    expect(standalone.dataset.readoutQuery).toBe("CALL");
+    expect(getPostAddress(standalone)).toBe(smartCallMint);
+  });
+
+  it("isolates Smart Cashtag mints from other cashtags in the same tweet", () => {
+    const root = tweet(
+      `<a href="https://x.com/search?q=%24call%20OR%20solana%3A${smartCallMint}">$call</a> <a href="/search?q=%24SOL">$SOL</a>`,
+    );
+    scanRoot(root);
+    const [callLink, solLink] = root.querySelectorAll("a");
+    expect(getPostAddress(callLink)).toBe(smartCallMint);
+    expect(getPostAddress(solLink)).toBeNull();
+  });
+
+  it("ignores quoted tweet addresses while still reading outer token cards", () => {
+    document.body.innerHTML = `<article data-testid="tweet">
+      <div data-testid="tweetText"><a href="/search?q=%24BONK">$BONK</a></div>
+      <div><div data-testid="tweetText">Quoted ${quotedMint}</div></div>
+    </article>`;
+    const bonkLink = document.querySelector<HTMLAnchorElement>('[data-testid="tweetText"] a')!;
+    expect(getPostAddress(bonkLink)).toBeNull();
+
+    document.body.innerHTML = `<article data-testid="tweet">
+      <div data-testid="tweetText"><a href="/search?q=%24call">$call</a></div>
+      <div><a href="https://fomo.family/token/solana/${smartCallMint}">Trade on fomo</a></div>
+    </article>`;
+    const callLink = document.querySelector<HTMLAnchorElement>('[data-testid="tweetText"] a')!;
+    expect(getPostAddress(callLink)).toBe(smartCallMint);
   });
 
   it("observes inserted tweet text and settles after its own wrapping mutation", async () => {

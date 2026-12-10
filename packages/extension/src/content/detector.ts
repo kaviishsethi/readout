@@ -8,10 +8,23 @@ export interface HoverTarget {
 }
 
 const tweetText = '[data-testid="tweetText"]';
-const cashtagLinks = 'a[href*="/search?q=%24"], [data-testid="tweetText"] a';
+const cashtagLinks = 'a[href*="/search?q="], [data-testid="tweetText"] a';
 const targetSelector = '[data-readout-target][data-readout-query]';
 const skipText = 'a, input, textarea, [contenteditable], script, style, [data-readout-target]';
+const cashtagText = /^\$[a-z][a-z0-9]{1,9}$/i;
 const wrappedText = new WeakSet<HTMLElement>();
+
+function cashtagSymbol(text: string | null | undefined): string | null {
+  const trimmed = text?.trim() ?? "";
+  return cashtagText.test(trimmed) ? trimmed.slice(1).toUpperCase() : null;
+}
+
+function elementCashtagSymbol(el: Element): string | null {
+  return cashtagSymbol(el.textContent) ??
+    (el.getAttribute("data-readout-target") === "cashtag"
+      ? el.getAttribute("data-readout-query")?.toUpperCase() ?? null
+      : null);
+}
 
 function select(root: ParentNode, selector: string): Element[] {
   const descendants = [...root.querySelectorAll(selector)];
@@ -20,9 +33,8 @@ function select(root: ParentNode, selector: string): Element[] {
 
 export function scanRoot(root: ParentNode): void {
   for (const anchor of select(root, cashtagLinks + ', a[data-readout-target="cashtag"]')) {
-    const text = anchor.textContent?.trim() ?? "";
-    if (/^\$[a-z][a-z0-9]{1,9}$/i.test(text) && anchor.matches(cashtagLinks)) {
-      const query = text.slice(1).toUpperCase();
+    const query = cashtagSymbol(anchor.textContent);
+    if (query && anchor.matches(cashtagLinks)) {
       if (anchor.getAttribute("data-readout-target") !== "cashtag") anchor.setAttribute("data-readout-target", "cashtag");
       if (anchor.getAttribute("data-readout-query") !== query) anchor.setAttribute("data-readout-query", query);
     } else {
@@ -67,20 +79,61 @@ export function scanRoot(root: ParentNode): void {
   }
 }
 
-export function getPostAddress(triggerEl: Element): string | null {
-  const tweet = triggerEl.closest('article[data-testid="tweet"]') ?? triggerEl.closest(tweetText);
-  if (!tweet) return null;
-  const walker = tweet.ownerDocument.createTreeWalker(tweet, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT);
+function extractAnchorAddress(anchor: HTMLAnchorElement): string | null {
+  const direct = extractSolanaAddressFromUrl(anchor.href);
+  if (direct) return direct;
+  const rawHref = anchor.getAttribute("href")?.trim();
+  if (!rawHref?.startsWith("/search?")) return null;
+  try {
+    return extractSolanaAddressFromUrl(new URL(rawHref, "https://x.com").href);
+  } catch {
+    return null;
+  }
+}
+
+function scanForAddress(root: Element, shouldSkip?: (el: Element) => boolean): string | null {
+  const walker = root.ownerDocument.createTreeWalker(root, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT, {
+    acceptNode(node) {
+      return node instanceof Element && shouldSkip?.(node)
+        ? NodeFilter.FILTER_REJECT
+        : NodeFilter.FILTER_ACCEPT;
+    },
+  });
+  let text = "";
   for (let node = walker.nextNode(); node; node = walker.nextNode()) {
     if (node instanceof HTMLAnchorElement) {
-      const linked = extractSolanaAddressFromUrl(node.href);
+      const linked = extractAnchorAddress(node);
       if (linked) return linked;
     } else if (node instanceof Text) {
       const address = extractSolanaAddresses(node.data)[0];
       if (address) return address;
+      text += node.data;
     }
   }
-  return extractSolanaAddresses(tweet.textContent ?? "")[0] ?? null;
+  return extractSolanaAddresses(text)[0] ?? null;
+}
+
+export function getPostAddress(triggerEl: Element): string | null {
+  const triggerAnchor = triggerEl instanceof HTMLAnchorElement ? triggerEl : triggerEl.closest("a");
+  const direct = triggerAnchor ? extractAnchorAddress(triggerAnchor) : null;
+  if (direct) return direct;
+
+  const triggerTicker = elementCashtagSymbol(triggerEl);
+  const isOtherCashtag = (el: Element): boolean => {
+    if (!(el instanceof HTMLAnchorElement) || el === triggerAnchor) return false;
+    const sym = elementCashtagSymbol(el);
+    return sym !== null && sym !== triggerTicker;
+  };
+
+  const ownText = triggerEl.closest(tweetText);
+  if (ownText) {
+    const inText = scanForAddress(ownText, isOtherCashtag);
+    if (inText) return inText;
+  }
+
+  const tweet = triggerEl.closest('article[data-testid="tweet"]');
+  if (!tweet) return null;
+  return scanForAddress(tweet, el => isOtherCashtag(el) || (ownText !== null && el.matches(tweetText)));
 }
 
 export function observeTimeline(onHoverIntent: (target: HoverTarget) => void, onLeaveIntent: () => void) {

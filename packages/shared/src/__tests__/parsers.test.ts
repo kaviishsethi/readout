@@ -3,6 +3,7 @@ import { extractCashtags, extractSolanaAddressFromUrl, extractSolanaAddresses, i
 
 const usdc = "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v";
 const wrappedSol = "So11111111111111111111111111111111111111112";
+const smartCallMint = "8H6ab2dcyzsVskP3LK6q5eQrX9q7N2eVW2bvivxapump";
 
 describe("cashtags", () => {
   it("normalizes case and deduplicates in encounter order", () => {
@@ -52,8 +53,21 @@ describe("address links", () => {
     `https://www.geckoterminal.com/solana/tokens/${usdc}`,
     `https://photon-sol.tinyastro.io/en/lp/${usdc}`,
     `https://axiom.trade/meme/${usdc}?chain=sol`,
+    `https://twitter.com/search?q=%24BONK+OR+solana%3A${usdc}&src=cashtag_click`,
+    `https://mobile.x.com/search?q=(%24call%20OR%20solana%3A${usdc})`,
+    `https://x.com/search?q=${usdc}`,
+    `https://gmgn.ai/sol/token/ref_${usdc}`,
+    `https://rugcheck.xyz/tokens/${usdc}`,
+    `https://raydium.io/swap/?outputMint=${usdc}`,
+    `https://neo.bullx.io/terminal?chainId=1399811149&address=${usdc}`,
+    `https://fomo.family/token/solana/${usdc}`,
   ])("extracts from %s", (url) => {
     expect(extractSolanaAddressFromUrl(url)).toBe(usdc);
+  });
+  it("extracts exact mint from X Smart Cashtag search URLs", () => {
+    expect(
+      extractSolanaAddressFromUrl(`https://x.com/search?q=%24call%20OR%20solana%3A${smartCallMint}`),
+    ).toBe(smartCallMint);
   });
   it.each([
     `https://dexscreener.com/base/${usdc}`,
@@ -61,6 +75,11 @@ describe("address links", () => {
     `https://axiom.trade/meme/${usdc}?chain=bnb`,
     `https://solscan.io.evil.example/token/${usdc}`,
     `https://solscan.io/account/${usdc}`,
+    `https://x.com/search?q=%24call%20OR%20base%3A${usdc}`,
+    `https://x.com/search?q=%24BONK&src=cashtag_click`,
+    `https://x.com/user/status/12345`,
+    `https://neo.bullx.io/terminal?chainId=8453&address=${usdc}`,
+    `https://fomo.family/token/${usdc}?chain=base`,
     `ftp://solscan.io/token/${usdc}`,
     "not a URL",
   ])("rejects %s", (url) => {

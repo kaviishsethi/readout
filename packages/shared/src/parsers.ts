@@ -85,6 +85,66 @@ export function extractSolanaAddressFromUrl(url: string): string | null {
         address = path.match(/^\/(?:meme|token|trade)\/([^/]+)$/)?.[1];
       }
       break;
+    case "x.com":
+    case "twitter.com":
+    case "mobile.x.com":
+    case "mobile.twitter.com": {
+      if (path === "/search") {
+        const rawQ = parsed.searchParams.get("q");
+        if (rawQ) {
+          let q = rawQ;
+          if (q.includes("%")) {
+            try {
+              q = decodeURIComponent(q);
+            } catch {
+              // Keep single-decoded query if percent encoding is malformed.
+            }
+          }
+          const explicit = q.match(/(?:^|[^a-z0-9_])solana:([1-9A-HJ-NP-Za-km-z]{32,44})(?![a-z0-9_])/i)?.[1];
+          if (explicit) {
+            address = explicit;
+          } else {
+            // Ignore addresses tagged with another chain prefix like base:<addr> or ethereum:<addr>.
+            const withoutOtherChains = q.replace(
+              /(?:^|[^a-z0-9_])[a-z0-9_-]+:[1-9A-HJ-NP-Za-km-z]{32,44}(?![a-z0-9_])/gi,
+              " ",
+            );
+            address = extractSolanaAddresses(withoutOtherChains)[0];
+          }
+        }
+      } else {
+        address = path.match(/\/solana[:/]([1-9A-HJ-NP-Za-km-z]{32,44})(?:\/|$)/i)?.[1];
+      }
+      break;
+    }
+    case "gmgn.ai":
+      address = path.match(/^\/sol\/token\/(?:[^/_]+_)?([^/]+)$/)?.[1];
+      break;
+    case "rugcheck.xyz":
+      address = path.match(/^\/tokens\/([^/]+)$/)?.[1];
+      break;
+    case "raydium.io":
+      if (path === "/swap") {
+        address = parsed.searchParams.get("outputMint") ?? parsed.searchParams.get("outputCurrency");
+      }
+      break;
+    case "bullx.io":
+    case "neo.bullx.io":
+      if (path === "/terminal" && (parsed.searchParams.get("chainId") ?? "1399811149") === "1399811149") {
+        address = parsed.searchParams.get("address");
+      }
+      break;
+    case "fomo.family":
+    case "app.fomo.family":
+    case "tryfomo.com": {
+      const chain = parsed.searchParams.get("chain") ?? "solana";
+      if (chain === "sol" || chain === "solana") {
+        address = path.match(/^\/(?:solana|sol|tokens?\/solana|tokens?|coin)\/([^/]+)$/)?.[1]
+          ?? parsed.searchParams.get("mint")
+          ?? parsed.searchParams.get("address");
+      }
+      break;
+    }
   }
   return address && isValidSolanaAddress(address) ? address : null;
 }
