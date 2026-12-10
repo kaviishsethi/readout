@@ -1,0 +1,176 @@
+import { SUPPORTED_CURRENCIES } from "@app/shared";
+import type { CurrencyCode } from "@app/shared";
+import { Cache } from "../cache.js";
+
+export type Tier = "pro" | "demo";
+type Numeric = string | number | null;
+type Rates = Partial<Record<CurrencyCode, number>>;
+type Relation = { data?: { id: string } };
+export type Resource<T> = {
+  id?: string;
+  type?: string;
+  attributes: T;
+  relationships?: { base_token?: Relation; quote_token?: Relation };
+};
+type Data<T> = { data: T; included?: Resource<TokenAttributes>[] };
+
+export interface TokenAttributes {
+  address?: string;
+  name?: string;
+  symbol?: string;
+  decimals?: number;
+  image_url?: string | null;
+  image?: { large?: string };
+  coingecko_coin_id?: string | null;
+  price_usd?: Numeric;
+  market_cap_usd?: Numeric;
+  total_reserve_in_usd?: Numeric;
+  volume_usd?: { h24?: Numeric };
+  gt_verified?: boolean;
+  gt_score?: Numeric;
+  mint_authority?: string | null;
+  freeze_authority?: string | null;
+  is_honeypot?: string;
+  holders?: { count?: Numeric; distribution_percentage?: { top_10?: Numeric } };
+}
+export interface PoolAttributes {
+  pool_created_at?: string;
+  reserve_in_usd?: Numeric;
+  base_token_price_usd?: Numeric;
+  quote_token_price_usd?: Numeric;
+  market_cap_usd?: Numeric;
+  price_change_percentage?: { h24?: Numeric };
+  volume_usd?: { h24?: Numeric };
+}
+export interface SearchCoin {
+  id: string;
+  name: string;
+  symbol: string;
+  market_cap_rank?: number | null;
+  large?: string;
+  platforms?: { solana?: string };
+}
+export interface Coin extends SearchCoin {
+  asset_platform_id?: string | null;
+  image?: { large?: string };
+  market_data?: {
+    current_price?: Rates;
+    market_cap?: Rates;
+    price_change_percentage_24h?: number;
+  };
+}
+
+export function numeric(value: Numeric | undefined): number | null {
+  if (value == null || value === "") return null;
+  const parsed = Number(value);
+  return Number.isFinite(parsed) ? parsed : null;
+}
+
+export class CoinGeckoError extends Error {
+  constructor(readonly status: number) {
+    super("CoinGecko request failed");
+  }
+}
+
+const network = "/onchain/networks/solana";
+const currencies = SUPPORTED_CURRENCIES.map(({ code }) => code).join(",");
+const coinOptions = "localization=false&tickers=false&market_data=true&community_data=false&developer_data=false&sparkline=false";
+
+export class CoinGeckoClient {
+  private readonly cache = new Cache<unknown>();
+  private switched = false;
+
+  constructor(private readonly apiKey?: string, private tier: Tier = "pro") {}
+
+  private async request<T>(path: string, missing: readonly number[]): Promise<T | null> {
+    const send = async (tier: Tier) => fetch(
+      `https://${tier === "pro" ? "pro-api" : "api"}.coingecko.com/api/v3${path}`,
+      {
+        headers: this.apiKey ? { [`x-cg-${tier}-api-key`]: this.apiKey } : {},
+        signal: AbortSignal.timeout(8000),
+        redirect: "error",
+      },
+    );
+    try {
+      const original = this.tier;
+      let response = await send(original);
+      if (response.status === 400) {
+        const body = await response.json().catch(() => null);
+        const code = Number(body?.status?.error_code ?? body?.error_code);
+        if (code === 10010 || code === 10011) {
+          if (!this.switched) {
+            this.tier = original === "pro" ? "demo" : "pro";
+            this.switched = true;
+          }
+          if (this.tier !== original) response = await send(this.tier);
+        }
+      }
+      if (missing.includes(response.status)) return null;
+      if (!response.ok) throw new CoinGeckoError(response.status);
+      return await response.json() as T;
+    } catch (error) {
+      throw error instanceof CoinGeckoError ? error : new CoinGeckoError(502);
+    }
+  }
+
+  private get<T>(path: string, missing: readonly number[] = [], ttl = 60_000): Promise<T | null> {
+    return this.cache.getOrCompute(path, value => value === null ? 30_000 : ttl,
+      () => this.request<T>(path, missing)) as Promise<T | null>;
+  }
+
+  async search(query: string) {
+    return (await this.get<{ coins: SearchCoin[] }>(`/search?query=${encodeURIComponent(query)}`))?.coins ?? [];
+  }
+
+  getCoin(id: string) {
+    return this.get<Coin>(`/coins/${encodeURIComponent(id)}?${coinOptions}`, [404]);
+  }
+
+  searchPools(query: string) {
+    return this.get<Data<Resource<PoolAttributes>[]>>(
+      `/onchain/search/pools?query=${encodeURIComponent(query)}&network=solana&include=base_token,quote_token`);
+  }
+
+  getSolanaToken(address: string) {
+    return this.get<Data<Resource<TokenAttributes>>>(`${network}/tokens/${encodeURIComponent(address)}?include=top_pools`, [404]);
+  }
+
+  getSolanaTokensMulti(addresses: string[]) {
+    return this.get<Data<Resource<TokenAttributes>[]>>(
+      `${network}/tokens/multi/${addresses.map(encodeURIComponent).join(",")}?include=top_pools`, [404]);
+  }
+
+  getPools(address: string) {
+    return this.get<Data<Resource<PoolAttributes>[]>>(`${network}/tokens/${encodeURIComponent(address)}/pools?page=1`, [404]);
+  }
+
+  getPool(address: string) {
+    return this.get<Data<Resource<PoolAttributes>>>(`${network}/pools/${encodeURIComponent(address)}`, [404]);
+  }
+
+  getTokenInfo(address: string) {
+    return this.get<Data<Resource<TokenAttributes>>>(`${network}/tokens/${encodeURIComponent(address)}/info`, [404], 300_000);
+  }
+
+  getTopHolders(address: string) {
+    return this.get<Data<Resource<{ holders?: { percentage?: Numeric }[] }>>>(
+      `${network}/tokens/${encodeURIComponent(address)}/top_holders?holders=10`, [401, 403, 404], 300_000);
+  }
+
+  private simplePrice() {
+    return this.get<{ "usd-coin"?: Rates; solana?: Rates }>(
+      `/simple/price?ids=usd-coin,solana&vs_currencies=${currencies}`);
+  }
+
+  async getFxRates(): Promise<Record<CurrencyCode, number>> {
+    const prices = await this.simplePrice().catch(() => null);
+    const usd = prices?.["usd-coin"]?.usd || 1;
+    return Object.fromEntries(SUPPORTED_CURRENCIES.map(({ code }) => [
+      code, (prices?.["usd-coin"]?.[code] || usd) / usd,
+    ])) as Record<CurrencyCode, number>;
+  }
+
+  async getSolUsd(): Promise<number | null> {
+    return numeric((await this.simplePrice())?.solana?.usd);
+  }
+}

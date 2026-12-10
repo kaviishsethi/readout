@@ -1,0 +1,15 @@
+import { fileURLToPath } from "node:url";
+import { serve } from "@hono/node-server";
+import type { HttpBindings } from "@hono/node-server";
+import { config } from "dotenv";
+import { createApp } from "./app.js";
+
+config({ path: fileURLToPath(new URL("../../../.env.local", import.meta.url)), quiet: true });
+
+const app = createApp<{ Bindings: HttpBindings }>(() => ({
+  COINGECKO_API_KEY: process.env.COINGECKO_API_KEY,
+  COINGECKO_API_TIER: process.env.COINGECKO_API_TIER,
+  SOLANA_RPC_URL: process.env.SOLANA_RPC_URL,
+}), env => env?.incoming?.socket.remoteAddress ?? "local");
+
+serve({ fetch: app.fetch, port: Number(process.env.PORT || 8787) });
