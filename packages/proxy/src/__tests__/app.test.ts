@@ -6,7 +6,7 @@ import { SOL, USDC } from "../services/solana.js";
 const mint = "DezXAZ8z7PnrnRJjz3wXBoRgixCa6f1pPB263HdhKq1p";
 const other = "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB";
 const poolAddress = "2b1kV6DkPAnxd5ixfnxCpjxmKwqjjaYmCZfHsFu24GXo";
-type Mode = "listed" | "ambiguous" | "non-solana" | "dominant";
+type Mode = "listed" | "ambiguous" | "non-solana" | "dominant" | "single-low";
 
 afterEach(() => vi.unstubAllGlobals());
 
@@ -56,10 +56,15 @@ function setup(mode: Mode = "listed") {
         price_change_percentage_24h: 3 } });
     if (path === "/simple/price") return Response.json({ "usd-coin": { usd: 1, eur: 0.9 }, solana: { usd: 100 } });
     if (path === "/onchain/search/pools") return Response.json({
-      data: [pool(mint), pool(other), pool(other)],
-      included: [token(mint), token(other), { ...token(USDC), attributes: { address: USDC, symbol: "USDC" } }],
+      data: mode === "single-low" ? [pool(other)] : [pool(mint), pool(other), pool(other)],
+      included: mode === "single-low"
+        ? [{ ...token(other), attributes: { ...token(other).attributes, total_reserve_in_usd: "1560", name: "CallCoin" } },
+          { ...token(USDC), attributes: { address: USDC, symbol: "USDC" } }]
+        : [token(mint), token(other), { ...token(USDC), attributes: { address: USDC, symbol: "USDC" } }],
     });
-    if (path.includes("/tokens/multi/")) return Response.json({ data: [token(mint), token(other)] });
+    if (path.includes("/tokens/multi/")) return Response.json({
+      data: mode === "single-low" ? [{ ...token(other), attributes: { ...token(other).attributes, total_reserve_in_usd: "1560" } }] : [token(mint), token(other)],
+    });
     if (path.endsWith(`/pools/${poolAddress}`)) return Response.json({ data: pool(mint) });
     const match = path.match(/\/tokens\/([^/]+)(?:\/(\w+))?$/);
     if (match) {
@@ -123,6 +128,20 @@ it("keeps a close ticker race ambiguous and picks a dominant market when it meet
   expect(fetchMock.mock.calls.filter(([url]) => String(url).includes("/tokens/multi/"))).toHaveLength(1);
   const dominant = await (await setup("dominant").app.request(url)).json();
   expect(dominant).toMatchObject({ kind: "solana", token: { address: mint } });
+});
+
+it("resolves a single unlisted low-liquidity cashtag match instead of showing multiple-tokens", async () => {
+  const { app } = setup("single-low");
+  const card = await (await app.request("/api/lookup?kind=cashtag&q=BONK")).json();
+  expect(card).toMatchObject({
+    kind: "solana",
+    verdict: "risky",
+    verdictTitle: "New and risky",
+    verdictSubtitle: "Only 1 unverified Solana match found for $BONK — check the address before buying.",
+    attribution: "Data by CoinGecko API",
+    token: { address: other },
+  });
+  expect(card.facts.length).toBeGreaterThan(0);
 });
 
 it("shows the ranked non-Solana coin read-only and counts matching Solana mints", async () => {

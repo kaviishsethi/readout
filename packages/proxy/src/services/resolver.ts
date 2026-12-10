@@ -212,18 +212,22 @@ export class Resolver {
       if (liquidity >= 50_000 && liquidity >= 5 * (second?.liquidityUsd ?? 0)) canonical = first;
     }
 
+    let soleUnverifiedMatch = false;
     if (!addressData && !postAddress && !canonical) {
       if (!matches.length) throw new LookupNotFound();
-      const { copycatMessage, ...verdict } = evaluateVerdict({
-        queryKind: kind, address: null, symbol, coingeckoCoinId: null, coingeckoRank: null,
-        liquidityUsd: null, poolAgeDays: null, top10HolderPct: null, security: null, isAmbiguous: true,
-      });
-      return { ...base, ...verdict, kind: "ambiguous", chainName: "Solana", isReadOnly: true,
-        token: null, copycat: copycat(null, false, copycatMessage, 5) };
+      if (matches.length > 1) {
+        const { copycatMessage, ...verdict } = evaluateVerdict({
+          queryKind: kind, address: null, symbol, coingeckoCoinId: null, coingeckoRank: null,
+          liquidityUsd: null, poolAgeDays: null, top10HolderPct: null, security: null, isAmbiguous: true,
+        });
+        return { ...base, ...verdict, kind: "ambiguous", chainName: "Solana", isReadOnly: true,
+          token: null, copycat: copycat(null, false, copycatMessage, 5) };
+      }
+      soleUnverifiedMatch = true;
     }
 
     const { address, attributes, pools, info, holders, rpc } =
-      addressData ?? await this.readMint(postAddress ?? canonical!.address);
+      addressData ?? await this.readMint(postAddress ?? canonical?.address ?? matches[0].address);
     const security = crossCheckSecurity(info ?? attributes, rpc);
     const basePool = pools.find(pool => tokenAddress(pool.relationships?.base_token?.data?.id) === address);
     const marketPool = basePool ?? pools[0];
@@ -262,6 +266,9 @@ export class Resolver {
     const { copycatMessage, ...verdict } = evaluateVerdict({
       ...token, queryKind: kind, canonicalToken: canonical, postMismatch: mismatch,
     });
+    if (soleUnverifiedMatch && verdict.verdict !== "copycat") {
+      verdict.verdictSubtitle = `Only 1 unverified Solana match found for $${symbol.toUpperCase()} — check the address before buying.`;
+    }
     return { ...base, ...verdict, kind: "solana", chainName: "Solana", isReadOnly: false,
       token, copycat: copycat(address, mismatch, copycatMessage) };
   }
