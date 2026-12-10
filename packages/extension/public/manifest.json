@@ -10,7 +10,8 @@
     "https://x.com/*",
     "https://twitter.com/*",
     "http://localhost:8787/*",
-    "http://127.0.0.1:8787/*"
+    "http://127.0.0.1:8787/*",
+    "https://*.up.railway.app/*"
   ],
   "background": {
     "service_worker": "background.js",

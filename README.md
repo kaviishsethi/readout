@@ -54,7 +54,7 @@ npm run dev:proxy
 | `SOLANA_RPC_URL` | `https://api.mainnet-beta.solana.com` | Solana mainnet RPC used for the onchain check. |
 | `PORT` | `8787` | Proxy port. |
 
-**Load the extension:**
+**Load the unpacked extension (no Chrome Web Store install needed):**
 
 1. Open `chrome://extensions` and turn on **Developer mode**.
 2. Click **Load unpacked** and select `packages/extension/dist`.
@@ -151,19 +151,23 @@ Cashtags are ambiguous, so Readout **never presents a guess as fact**:
 
 ---
 
-## Deploying the proxy
+## Deploying the proxy (Railway-ready)
 
-The proxy is a portable [Hono](https://hono.dev) Fetch app (`createApp` in `src/app.ts`) with two entry points:
+The proxy is a portable [Hono](https://hono.dev) Fetch app (`createApp` in `src/app.ts`) configured out of the box for **Railway** (`railway.json`):
 
-- **Node:** `packages/proxy/src/node.ts`, using `@hono/node-server`. Run it with `npm run dev:proxy`, or build it with `npm run build` and run `node packages/proxy/dist/node.js`. It reads `.env.local` from the repo root.
-- **Cloudflare Workers:** `packages/proxy/src/worker.ts`. This file exports the app, which reads `COINGECKO_API_KEY`, `COINGECKO_API_TIER` and `SOLANA_RPC_URL` from Worker bindings. No Wrangler config is committed, so you add your own and store the key as a Worker secret.
+1. Create a new Railway project from this GitHub repository (**Deploy from GitHub repo**).
+2. Add the environment variable `COINGECKO_API_KEY` (and optionally `COINGECKO_API_TIER=pro` or `demo`, and `SOLANA_RPC_URL`). Railway provides `PORT` automatically.
+3. Railway reads `railway.json` to run `npm ci && npm run build:proxy`, start `npm start` (`node packages/proxy/dist/node.js` on `0.0.0.0`), and verify `/api/health`.
+4. Generate a public Railway domain (`https://<your-app>.up.railway.app`) and point the extension at it — `manifest.json` already grants `https://*.up.railway.app/*` permission!
 
-**Pointing the extension at a deployed proxy:**
+**Other runtimes:**
+- **Local Node:** `npm run dev:proxy`, or `npm run build:proxy && npm start`.
+- **Cloudflare Workers:** `packages/proxy/src/worker.ts` exports the app reading Worker bindings (`COINGECKO_API_KEY`, `COINGECKO_API_TIER`, `SOLANA_RPC_URL`).
 
-- At build time, set `VITE_PROXY_URL=https://your-proxy.example.com` in the repo root's `.env.local` before `npm run build`.
-- At run time, use the popup: **Proxy settings → Proxy URL → Save**. **Reset** returns to `http://localhost:8787`.
+**Pointing the extension at your Railway proxy:**
 
-The proxy sends permissive CORS headers. Note that `manifest.json` `host_permissions` currently lists only x.com, twitter.com and localhost:8787.
+- At build time, set `VITE_PROXY_URL=https://<your-app>.up.railway.app` in `.env.local` before `npm run build:extension`.
+- At run time, open the extension popup → **Proxy settings → Proxy URL → Save**. **Reset** returns to `http://localhost:8787`.
 
 ---
 
@@ -173,7 +177,7 @@ The proxy sends permissive CORS headers. Note that `manifest.json` `host_permiss
 - **Portfolio tracking.**
 - **Sites other than X.**
 - **A dashboard.** Readout is one card with as little text as possible.
-- **A public proxy host.** The proxy is ready for Node and Workers, but the hosting choice is still open, so it runs locally by default.
+- **Chrome Web Store publishing.** Distributed directly as an unpacked MV3 build in `packages/extension/dist`.
 
 ---
 
