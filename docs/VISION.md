@@ -1,7 +1,6 @@
-# Hover: vision and path
+# Readout — Token checks on X
 
-Updated December 10, 2026. "Hover" is a working name. This file is the source of truth for what we are building and
-why. Change it when a decision changes.
+Updated December 10, 2026. Final name: **Readout** (replaces working name "Hover"; the repository folder `/Users/kaviishsethi/Desktop/hover` keeps its original name). This file is the source of truth for what we are building and why. Change it when a decision changes.
 
 > **One line:** know what a token is before you buy it, right where you found it.
 
@@ -65,12 +64,14 @@ Confirm exact endpoint paths and plan limits in the CoinGecko docs (or the Docs 
 - **Wallet access from an extension.** Wallet providers live in the page, not in the content script, so it needs an injected bridge or a Blink.
 - **Rate limits.** Cache and batch through the proxy; don't fire a request on every hover.
 
-## 7. Open decisions
+## 7. Settled & open decisions
 
-- **The final name and logo.**
-- **Where the proxy is hosted.** It must be publicly reachable, because judges install the extension.
-- **The "Buy $10" path:** a Blink in the post, or a direct wallet swap.
-- **Chains:** Solana-only cards, or other chains shown read-only.
+- **Final name & logo (Settled):** **Readout** (*"Readout — Token checks on X"*), paired with the emerald readout-bracket tile in `brand/logo.svg` (`brand/icons/icon-{16,32,48,128}.png`).
+  - *Naming critique trail:* Seven web-search clash-checked candidates (`Peel`, `Plumb`, `Suss`, `Cashtell`, `Trueread`, `Readout`, `Cinch`; after eliminating clashes like *MintMark*, *Loupe*, *Kestrel*, *Looksee*, *Perch*, *Canary*, *Gander*, *Buoy*, *Cairn*, *Sounder*, *LookTwice*, *Plainly*, *Vetted*, *Soundcheck*, *Keel*, *Vouch*, and *Fineprint*) were independently scored by **Codex (`gpt-6.2-sol`)** and **Gemini (`gemini-4-neon`)**. **Readout** placed #1 unanimously (24/30 from Gemini; 9/10 newcomer clarity from Codex Sol) because it communicates an objective, jargon-free reading that matches the calm, minimal card without overpromising certainty (`Trueread`) or undermining trust (`Suss`). Runner-up: **Peel**.
+  - *Logo critique trail:* Round 1 explored five 32×32 SVG concepts designed by **Opus (`claude-opus-5-5`)** (`mark-a`–`mark-e` in `brand/round1/`). Codex Sol (`Mark E` brackets #1, `Mark D` #2) and Gemini (`Mark D` #1, `Mark E` #2) flagged subpixel half-edges, fragile `<mask>` clipping, and sub-3:1 light-mode amber contrast. Round 2 iterated three integer-grid-snapped, mask-free marks (`v1` open brackets, `v2` contained tile, `v3` boolean-carved separated cards in `brand/round2/`). Both critics unanimously chose **`v2` (Readout tile)** for 16px toolbar visual weight parity on both light (`#FFFFFF`/`#F1F3F4`) and dark (`#202124`/`#292A2D`) Chrome toolbars while avoiding `v3`'s minus-sign/hook misreads. Final freeze (`brand/logo.svg`) applied both critics' final micro-tweaks: widened bracket opening (`M10 8H8V24H10 M22 8H24V24H22`) and higher-contrast `#0E8865` emerald + `#FFE48E` amber center dot (3.54:1 internal dot contrast, 3.23–4.44:1 tile contrast across all four Chrome backgrounds).
+- **The "Buy $10" path (Settled):** Direct Wallet Standard / injected browser wallet swap via Jupiter Swap v1 (always opens the wallet's confirmation popup; never auto-buys), with graceful fallback to a pre-filled Jupiter web swap link and a live Solana Actions / Blink endpoint (`/api/actions/buy/:mint`) when no browser wallet is installed.
+- **Chains (Settled):** Full safety cards + Solana RPC authority cross-check + Buy $10 for Solana tokens, plus read-only market cards for major canonical non-Solana coins (`$BTC`, `$ETH`, `$DOGE`, etc.) so newcomers are never tricked by Solana copycats of non-Solana tickers.
+- **Where the proxy is hosted (Open — awaiting user choice):** The proxy (`packages/proxy`) is a portable Hono Fetch server running locally on `http://localhost:8787` with Node and Cloudflare Workers entrypoints ready; choosing and deploying to a public host awaits user approval.
 
 ## 8. Deliberately left out
 

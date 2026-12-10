@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+  <title>Mark A: peeled corner</title>
+  <path fill="#0F8F6B" d="M7 3H18L29 14V25A4 4 0 0 1 25 29H7A4 4 0 0 1 3 25V7A4 4 0 0 1 7 3Z"/>
+  <path fill="#86E3BF" d="M18 3L29 14H20A2 2 0 0 1 18 12Z"/>
+</svg>

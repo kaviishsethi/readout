@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Readout Marks Round 2</title>
+<style>
+:root{--bg:#FAFAF7;--ink:#1B1F24;--mute:#5F6670;--line:#E3E4DF;--card:#FFFFFF}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+main{max-width:1120px;margin:0 auto;padding:40px 16px 80px}
+h1{font-size:28px;margin:0 0 4px;letter-spacing:-.01em}
+.sub{color:var(--mute);margin:0 0 32px;max-width:80ch}
+.mark{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin-bottom:20px}
+.mark header{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
+h2{font-size:19px;margin:0}
+.key{display:inline-block;padding:0 8px;height:26px;line-height:26px;border-radius:6px;background:var(--ink);color:#fff;font-size:14px;margin-right:6px;font-variant-numeric:tabular-nums}
+.why{margin:8px 0 12px;max-width:72ch}
+.spec{margin:0 0 16px;font:12px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--mute);overflow-wrap:anywhere}
+div.crw{overflow-x:auto;margin:0 0 18px}
+table.cr{border-collapse:collapse;margin:0;font-size:13px;font-variant-numeric:tabular-nums}
+table.cr th,table.cr td{padding:4px 12px 4px 0;text-align:left;border-bottom:1px solid var(--line)}
+table.cr th{font-weight:600;color:var(--mute);font-size:12px}
+table.cr td.ok{color:#0B6B50} table.cr td.no{color:#B3261E;font-weight:600}
+.sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.col{display:flex;flex-direction:column;gap:10px;min-width:0}
+.chrome{border-radius:8px;overflow:hidden}
+.chrome.light{background:#F1F3F4} .chrome.dark{background:#202124}
+.bar{display:flex;align-items:center;gap:6px;height:40px;padding:0 10px}
+.light .bar{background:#FFFFFF;border-bottom:1px solid #DADCE0} .dark .bar{background:#292A2D}
+.nav{width:14px;height:14px;border-radius:50%;flex:none}
+.light .nav{background:#C4C7C5} .dark .nav{background:#5F6368}
+.omni{flex:1;min-width:40px;height:28px;border-radius:14px;padding:0 12px;font-size:12px;line-height:28px;white-space:nowrap;overflow:hidden}
+.light .omni{background:#F1F3F4;color:#5F6368} .dark .omni{background:#202124;color:#9AA0A6}
+.ext{width:16px;height:16px;border-radius:4px;flex:none;margin:0 6px}
+.light .ext{background:#9AA0A6} .dark .ext{background:#80868B}
+.ext.puzzle{border-radius:3px;width:14px;height:14px}
+.btn{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;flex:none}
+.light .btn.on{background:#E8EAED} .dark .btn.on{background:#3C4043}
+.btn svg{display:block}
+.avatar{width:20px;height:20px;border-radius:50%;background:#7A8F84;flex:none}
+.sizes{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.lbl{width:84px;flex:none;font-size:12px;color:var(--mute);font-variant-numeric:tabular-nums}
+.tile{display:grid;place-items:center;padding:8px;border-radius:6px;border:1px solid var(--line)}
+.tile svg{display:block}
+.tile.big{padding:14px}
+canvas.px{width:64px;height:64px;image-rendering:pixelated;border-radius:4px;border:1px solid var(--line)}
+.lockups{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.lock{display:flex;flex-direction:column;justify-content:center;gap:14px;padding:18px 22px;border-radius:8px;flex:1 1 300px}
+.lock.l{background:#FFFFFF;border:1px solid var(--line);color:#202124} .lock.d{background:#202124;color:#E8EAED}
+.wm{display:flex;align-items:center;font-weight:650;letter-spacing:-.015em;white-space:nowrap}
+.wm svg{display:block;flex:none}
+.note{color:var(--mute);font-size:13px;margin-top:32px;max-width:80ch}
+@media (max-width:760px){.grid{grid-template-columns:1fr} .lbl{width:100%}}
+</style></head><body><main>
+<h1>Readout · logo marks, round 2</h1>
+<p class="sub">Three refinements for review. No winner picked. Each mark is shown in the Chrome toolbar at 16px, on all four toolbar colours at 16, 32, 48 and 128px, as true 16 device pixels zoomed 4×, and locked up with the wordmark. Every straight edge sits on an even 32-unit coordinate, so at 16px it lands on a whole device pixel. No masks, scripts, images or fonts inside the marks.</p>
+<div id="marks"></div>
+<p class="note">Contrast ratios are WCAG 2.x relative-luminance ratios, computed live on this page from the fill colours. "Against" is what the shape actually sits on: the toolbar for outer shapes, the badge or card for inner ones. Curved edges (caps, dots, the tilted rear card in v3) antialias by nature; only straight horizontal and vertical edges can be pixel-snapped.</p>
+</main>
+<script>
+const BGS=['#FFFFFF','#F1F3F4','#202124','#292A2D'];
+// Each mark's markup is copied verbatim from v1.svg, v2.svg, v3.svg (inner content only).
+const MARKS=[
+ {id:'v1',name:'Open readout brackets',why:'Refined Mark E. Two emerald brackets frame an amber reading. At 16px the strokes are exactly 2px and the dot sits a clear 2px inside the brackets.',
+  spec:'brackets M10 6H6V26H10 M22 6H26V26H22 · stroke 4, round caps and joins · dot cx16 cy16 r4',
+  svg:`<path fill="none" stroke="#0F8F6B" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" d="M10 6H6V26H10M22 6H26V26H22"/>
+  <circle cx="16" cy="16" r="4" fill="#B87912"/>`,
+  checks:[['Brackets','#0F8F6B',null],['Dot','#B87912',null]]},
+ {id:'v2',name:'Readout tile',why:'Mark E inside a solid emerald badge, so it carries the same visual weight as a standard filled toolbar icon. White brackets, pale-amber reading.',
+  spec:'badge x2 y2 28×28 rx6 · brackets M12 8H8V24H12 M20 8H24V24H20 · stroke 4 · dot cx16 cy16 r4',
+  svg:`<rect x="2" y="2" width="28" height="28" rx="6" fill="#0F8F6B"/>
+  <path fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" d="M12 8H8V24H12M20 8H24V24H20"/>
+  <circle cx="16" cy="16" r="4" fill="#FFDB7D"/>`,
+  checks:[['Badge','#0F8F6B',null],['Brackets','#FFFFFF','#0F8F6B'],['Dot','#FFDB7D','#0F8F6B']]},
+ {id:'v3',name:'Real card in front of a copycat',why:'Refined Mark D. The real token is the emerald card with a white verdict bar; a tilted amber copycat sits behind it, carved as one path with a clean 2px gap at 16px. The solid fills and the verdict bar keep it from reading as a "duplicate" icon.',
+  spec:'front x2 y10 18×20 rx4 · verdict bar x6 y18 10×4 rx2 (centre 11,20) · rear 18×20 rx4 rotated −12° about (19.5,13.5), minus front offset by 4 (x−2..24, y6.., r8) · rear bounds x10.38–29.64, y2.59–22.77',
+  svg:`<path fill="#B87912" d="M12.53 4.76L22.31 2.68C24.47 2.22 26.6 3.6 27.06 5.76L29.55 17.5C30.01 19.66 28.63 21.78 26.47 22.24L24 22.77V14C24 9.58 20.42 6 16 6H10.38C10.93 5.39 11.67 4.94 12.53 4.76Z"/>
+  <rect x="2" y="10" width="18" height="20" rx="4" fill="#0F8F6B"/>
+  <rect x="6" y="18" width="10" height="4" rx="2" fill="#FFFFFF"/>`,
+  checks:[['Front card','#0F8F6B',null],['Rear card','#B87912',null],['Verdict bar','#FFFFFF','#0F8F6B']]}
+];
+const svg=(m,s)=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="${s}" height="${s}" aria-hidden="true">${m.svg}</svg>`;
+function lum(h){return [1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255).map(c=>c<=.04045?c/12.92:((c+.055)/1.055)**2.4).reduce((a,c,i)=>a+c*[.2126,.7152,.0722][i],0)}
+const ratio=(a,b)=>{const x=lum(a),y=lum(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
+const cell=r=>`<td class="${r>=3?'ok':'no'}">${r.toFixed(2)}:1</td>`;
+const sw=c=>`<span class="sw" style="background:${c}"></span>`;
+function table(m){
+  const rows=m.checks.map(([n,c,on])=>`<tr><td>${sw(c)}${n} ${c}</td>`+
+    (on?`<td colspan="4">${ratio(c,on).toFixed(2)}:1 against ${on} (inside; toolbar colour never touches it)</td>`:BGS.map(b=>cell(ratio(c,b))).join(''))+'</tr>').join('');
+  return `<div class="crw"><table class="cr"><thead><tr><th>Shape</th>${BGS.map(b=>`<th>${sw(b)}${b}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div>`;
+}
+function bar(m,theme){return `<div class="chrome ${theme}"><div class="bar"><span class="nav"></span><span class="nav"></span><span class="nav"></span><span class="omni">x.com/home</span><span class="ext"></span><span class="ext"></span><span class="btn on">${svg(m,16)}</span><span class="ext puzzle"></span><span class="avatar"></span></div></div>`}
+function row(m,s){const bgs=s===128?['#FFFFFF','#202124']:BGS;return `<div class="sizes"><span class="lbl">${s}px</span>${bgs.map(b=>`<span class="tile${s===128?' big':''}" style="background:${b}">${svg(m,s)}</span>`).join('')}</div>`}
+function wm(m,s){return `<span class="wm" style="font-size:${Math.round(s*1.05)}px;gap:${Math.round(s*.4)}px">${svg(m,s)}Readout</span>`}
+document.getElementById('marks').innerHTML=MARKS.map(m=>`<section class="mark">
+ <header><h2><span class="key">${m.id}</span>${m.name}</h2></header>
+ <p class="why">${m.why}</p><p class="spec">${m.spec}</p>${table(m)}
+ <div class="grid"><div class="col">${bar(m,'light')}${bar(m,'dark')}
+  <div class="sizes"><span class="lbl">true 16px ×4</span>${BGS.map(b=>`<canvas class="px" data-mark="${m.id}" data-bg="${b}" width="16" height="16" title="16 device pixels on ${b}, zoomed 4×"></canvas>`).join('')}</div></div>
+  <div class="col">${[16,32,48,128].map(s=>row(m,s)).join('')}</div></div>
+ <div class="lockups">${['l','d'].map(t=>`<div class="lock ${t}">${[16,24,32].map(s=>wm(m,s)).join('')}</div>`).join('')}</div>
+</section>`).join('');
+// True 16 device pixels: rasterise each SVG at 16×16 onto its canvas, CSS scales it 4× with pixelated sampling.
+for(const c of document.querySelectorAll('canvas.px')){
+  const m=MARKS.find(x=>x.id===c.dataset.mark),img=new Image();
+  img.onload=()=>{const g=c.getContext('2d');g.fillStyle=c.dataset.bg;g.fillRect(0,0,16,16);g.drawImage(img,0,0,16,16)};
+  img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg(m,16));
+}
+</script>
+</body></html>

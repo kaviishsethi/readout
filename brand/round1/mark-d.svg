@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+  <title>Mark D: real card in front of a copycat</title>
+  <mask id="gap"><rect width="32" height="32" fill="#FFF"/><rect x="0.5" y="7.5" width="22" height="24" rx="6" fill="#000"/></mask>
+  <g mask="url(#gap)"><rect x="12" y="2" width="17" height="21" rx="4" fill="#E79A1F" transform="rotate(12 20.5 12.5)"/></g>
+  <rect x="3" y="10" width="17" height="19" rx="4" fill="#0F8F6B"/>
+  <circle cx="11.5" cy="19.5" r="3.5" fill="#FFF4DC"/>
+</svg>

@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hover Marks Round 1</title>
+<style>
+:root{--bg:#FAFAF7;--ink:#1B1F24;--mute:#5F6670;--line:#E3E4DF;--card:#FFFFFF}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+main{max-width:1120px;margin:0 auto;padding:40px 16px 80px}
+h1{font-size:28px;margin:0 0 4px;letter-spacing:-.01em}
+.sub{color:var(--mute);margin:0 0 32px}
+table{border-collapse:collapse;width:100%;margin-bottom:40px;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+th,td{text-align:left;padding:9px 14px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);font-weight:600}
+tr:last-child td{border-bottom:0}
+td.m svg{vertical-align:middle;margin-right:6px}
+.mark{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin-bottom:20px}
+.mark header{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 16px}
+h2{font-size:19px;margin:0}
+.key{display:inline-block;width:26px;height:26px;line-height:26px;text-align:center;border-radius:6px;background:var(--ink);color:#fff;font-size:14px;margin-right:6px}
+.pair{margin:0;color:var(--mute)} .pair b{color:var(--ink)}
+.why{margin:8px 0 16px;max-width:70ch}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.col{display:flex;flex-direction:column;gap:10px;min-width:0}
+.chrome{border-radius:8px;overflow:hidden}
+.chrome.light{background:#F1F3F4} .chrome.dark{background:#202124}
+.bar{display:flex;align-items:center;gap:6px;height:40px;padding:0 10px}
+.light .bar{background:#FFFFFF;border-bottom:1px solid #DADCE0} .dark .bar{background:#292A2D}
+.nav{width:14px;height:14px;border-radius:50%;flex:none}
+.light .nav{background:#C4C7C5} .dark .nav{background:#5F6368}
+.omni{flex:1;min-width:40px;height:28px;border-radius:14px;padding:0 12px;font-size:12px;line-height:28px;white-space:nowrap;overflow:hidden}
+.light .omni{background:#F1F3F4;color:#5F6368} .dark .omni{background:#202124;color:#9AA0A6}
+.ext{width:16px;height:16px;border-radius:4px;flex:none;margin:0 6px}
+.light .ext{background:#9AA0A6} .dark .ext{background:#80868B}
+.ext.puzzle{border-radius:3px;width:14px;height:14px}
+.btn{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;flex:none}
+.light .btn:hover{background:#E8EAED} .dark .btn:hover{background:#3C4043}
+.btn svg{display:block}
+.avatar{width:20px;height:20px;border-radius:50%;background:#7A8F84;flex:none}
+.sizes{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.lbl{width:84px;flex:none;font-size:12px;color:var(--mute);font-variant-numeric:tabular-nums}
+.tile{display:grid;place-items:center;padding:8px;border-radius:6px;border:1px solid var(--line)}
+.tile svg{display:block}
+.tile.big{padding:14px}
+canvas.px{width:64px;height:64px;image-rendering:pixelated;border-radius:4px;border:1px solid var(--line)}
+.note{color:var(--mute);font-size:13px;margin-top:32px;max-width:80ch}
+@media (max-width:760px){.grid{grid-template-columns:1fr} .lbl{width:100%} th:nth-child(2),td:nth-child(2){display:none}}
+</style></head><body><main>
+<h1>Hover · logo marks, round 1</h1>
+<p class="sub">Five 32×32 marks for review. No winner picked. Every mark is shown in the Chrome toolbar at 16px, on all four toolbar colours, at 32, 48 and 128px, and as true 16 device pixels zoomed 4×.</p>
+<table><thead><tr><th>Name</th><th>Positioning</th><th>Marks that fit</th></tr></thead><tbody>
+<tr><td><b>Peel</b></td><td>Peel back the ticker to see what is underneath.</td><td class="m"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="20" height="20" aria-hidden="true">
+  <path fill="#0F8F6B" d="M7 3H18L29 14V25A4 4 0 0 1 25 29H7A4 4 0 0 1 3 25V7A4 4 0 0 1 7 3Z"/>
+  <path fill="#86E3BF" d="M18 3L29 14H20A2 2 0 0 1 18 12Z"/>
+</svg> A*</td></tr><tr><td><b>Plumb</b></td><td>Test depth and whether it is on the level.</td><td class="m"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="20" height="20" aria-hidden="true">
+  <circle cx="16" cy="16" r="14" fill="#0B6F78"/>
+  <rect x="14.5" y="4.5" width="3" height="9" rx="1.5" fill="#FFFFFF"/>
+  <path fill="#F2B544" d="M16 12.5L22 19L16 26.5L10 19Z"/>
+</svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="20" height="20" aria-hidden="true">
+  <path fill="none" stroke="#12A386" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" d="M10.5 5.5H5.5V26.5H10.5M21.5 5.5H26.5V26.5H21.5"/>
+  <circle cx="16" cy="16" r="4.5" fill="#E79A1F"/>
+</svg> B*, E</td></tr><tr><td><b>Suss</b></td><td>Suss out any ticker in one hover.</td><td class="m"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="20" height="20" aria-hidden="true">
+  <mask id="gap83"><rect width="32" height="32" fill="#FFF"/><rect x="0.5" y="7.5" width="22" height="24" rx="6" fill="#000"/></mask>
+  <g mask="url(#gap83)"><rect x="12" y="2" width="17" height="21" rx="4" fill="#E79A1F" transform="rotate(12 20.5 12.5)"/></g>
+  <rect x="3" y="10" width="17" height="19" rx="4" fill="#0F8F6B"/>
+  <circle cx="11.5" cy="19.5" r="3.5" fill="#FFF4DC"/>
+</svg> D*</td></tr><tr><td><b>Cashtell</b></td><td>Tells you what a cashtag really is.</td><td class="m"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="20" height="20" aria-hidden="true">
+  <mask id="gap84"><rect width="32" height="32" fill="#FFF"/><rect x="0.5" y="7.5" width="22" height="24" rx="6" fill="#000"/></mask>
+  <g mask="url(#gap84)"><rect x="12" y="2" width="17" height="21" rx="4" fill="#E79A1F" transform="rotate(12 20.5 12.5)"/></g>
+  <rect x="3" y="10" width="17" height="19" rx="4" fill="#0F8F6B"/>
+  <circle cx="11.5" cy="19.5" r="3.5" fill="#FFF4DC"/>
+</svg> D</td></tr><tr><td><b>Trueread</b></td><td>Get a true read before you buy.</td><td class="m"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="20" height="20" aria-hidden="true">
+  <path fill="#0F8F6B" d="M7 3H18L29 14V25A4 4 0 0 1 25 29H7A4 4 0 0 1 3 25V7A4 4 0 0 1 7 3Z"/>
+  <path fill="#86E3BF" d="M18 3L29 14H20A2 2 0 0 1 18 12Z"/>
+</svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="20" height="20" aria-hidden="true">
+  <circle cx="16" cy="16" r="14" fill="#0B6F78"/>
+  <rect x="14.5" y="4.5" width="3" height="9" rx="1.5" fill="#FFFFFF"/>
+  <path fill="#F2B544" d="M16 12.5L22 19L16 26.5L10 19Z"/>
+</svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="20" height="20" aria-hidden="true">
+  <path fill="#E8A23A" d="M9 3H23A6 6 0 0 1 29 9V18A6 6 0 0 1 23 24H14L8 29.5V24A6 6 0 0 1 3 18V9A6 6 0 0 1 9 3Z"/>
+  <path fill="none" stroke="#1B1F24" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" d="M10.5 13.5L14.5 17.5L21.5 10"/>
+</svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="20" height="20" aria-hidden="true">
+  <path fill="none" stroke="#12A386" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" d="M10.5 5.5H5.5V26.5H10.5M21.5 5.5H26.5V26.5H21.5"/>
+  <circle cx="16" cy="16" r="4.5" fill="#E79A1F"/>
+</svg> A, B, C, E</td></tr><tr><td><b>Readout</b></td><td>Instant plain-English readout on any token.</td><td class="m"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="20" height="20" aria-hidden="true">
+  <path fill="#E8A23A" d="M9 3H23A6 6 0 0 1 29 9V18A6 6 0 0 1 23 24H14L8 29.5V24A6 6 0 0 1 3 18V9A6 6 0 0 1 9 3Z"/>
+  <path fill="none" stroke="#1B1F24" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" d="M10.5 13.5L14.5 17.5L21.5 10"/>
+</svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="20" height="20" aria-hidden="true">
+  <path fill="none" stroke="#12A386" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" d="M10.5 5.5H5.5V26.5H10.5M21.5 5.5H26.5V26.5H21.5"/>
+  <circle cx="16" cy="16" r="4.5" fill="#E79A1F"/>
+</svg> C, E*</td></tr><tr><td><b>Cinch</b></td><td>Token checks made a cinch.</td><td class="m"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="20" height="20" aria-hidden="true">
+  <path fill="#E8A23A" d="M9 3H23A6 6 0 0 1 29 9V18A6 6 0 0 1 23 24H14L8 29.5V24A6 6 0 0 1 3 18V9A6 6 0 0 1 9 3Z"/>
+  <path fill="none" stroke="#1B1F24" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" d="M10.5 13.5L14.5 17.5L21.5 10"/>
+</svg> C*</td></tr>
+</tbody></table>
+<section class="mark">
+  <header><h2><span class="key">A</span> Peeled corner</h2>
+  <p class="pair">Best for <b>Peel</b> · Trueread</p></header>
+  <p class="why">A solid emerald sheet with its top-right corner folded back in mint: the ticker peeled open to show what is underneath. Two shapes; the flap is a big 11px triangle so it survives 16px.</p>
+  <div class="grid">
+    <div class="col"><div class="chrome light"><div class="bar">
+      <span class="nav"></span><span class="nav"></span><span class="nav"></span>
+      <span class="omni">x.com/home</span><span class="ext"></span><span class="ext"></span><span class="btn"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="16" height="16" aria-hidden="true">
+  <path fill="#0F8F6B" d="M7 3H18L29 14V25A4 4 0 0 1 25 29H7A4 4 0 0 1 3 25V7A4 4 0 0 1 7 3Z"/>
+  <path fill="#86E3BF" d="M18 3L29 14H20A2 2 0 0 1 18 12Z"/>
+</svg></span><span class="ext puzzle"></span><span class="avatar"></span>
+    </div></div><div class="chrome dark"><div class="bar">
+      <span class="nav"></span><span class="nav"></span><span class="nav"></span>
+      <span class="omni">x.com/home</span><span class="ext"></span><span class="ext"></span><span class="btn"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="16" height="16" aria-hidden="true">
+  <path fill="#0F8F6B" d="M7 3H18L29 14V25A4 4 0 0 1 25 29H7A4 4 0 0 1 3 25V7A4 4 0 0 1 7 3Z"/>
+  <path fill="#86E3BF" d="M18 3L29 14H20A2 2 0 0 1 18 12Z"/>
+</svg></span><span class="ext puzzle"></span><span class="avatar"></span>
+    </div></div>
+      <div class="sizes"><span class="lbl">true 16px ×4</span><canvas class="px" data-mark="a" data-bg="#FFFFFF" width="16" height="16" title="16 device pixels on #FFFFFF, zoomed 4x"></canvas><canvas class="px" data-mark="a" data-bg="#F1F3F4" width="16" height="16" title="16 device pixels on #F1F3F4, zoomed 4x"></canvas><canvas class="px" data-mark="a" data-bg="#202124" width="16" height="16" title="16 device pixels on #202124, zoomed 4x"></canvas><canvas class="px" data-mark="a" data-bg="#292A2D" width="16" height="16" title="16 device pixels on #292A2D, zoomed 4x"></canvas></div>
+    </div>
+    <div class="col"><div class="sizes"><span class="lbl">16px</span><span class="tile" style="background:#FFFFFF"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="16" height="16" aria-hidden="true">
+  <path fill="#0F8F6B" d="M7 3H18L29 14V25A4 4 0 0 1 25 29H7A4 4 0 0 1 3 25V7A4 4 0 0 1 7 3Z"/>
+  <path fill="#86E3BF" d="M18 3L29 14H20A2 2 0 0 1 18 12Z"/>
+</svg></span><span class="tile" style="background:#F1F3F4"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="16" height="16" aria-hidden="true">
+  <path fill="#0F8F6B" d="M7 3H18L29 14V25A4 4 0 0 1 25 29H7A4 4 0 0 1 3 25V7A4 4 0 0 1 7 3Z"/>
+  <path fill="#86E3BF" d="M18 3L29 14H20A2 2 0 0 1 18 12Z"/>
+</svg></span><span class="tile" style="background:#202124"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="16" height="16" aria-hidden="true">
+  <path fill="#0F8F6B" d="M7 3H18L29 14V25A4 4 0 0 1 25 29H7A4 4 0 0 1 3 25V7A4 4 0 0 1 7 3Z"/>
+  <path fill="#86E3BF" d="M18 3L29 14H20A2 2 0 0 1 18 12Z"/>
+</svg></span><span class="tile" style="background:#292A2D"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="16" height="16" aria-hidden="true">
+  <path fill="#0F8F6B" d="M7 3H18L29 14V25A4 4 0 0 1 25 29H7A4 4 0 0 1 3 25V7A4 4 0 0 1 7 3Z"/>
+  <path fill="#86E3BF" d="M18 3L29 14H20A2 2 0 0 1 18 12Z"/>
+</svg></span></div><div class="sizes"><span class="lbl">32px</span><span class="tile" style="background:#FFFFFF"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">
+  <path fill="#0F8F6B" d="M7 3H18L29 14V25A4 4 0 0 1 25 29H7A4 4 0 0 1 3 25V7A4 4 0 0 1 7 3Z"/>
+  <path fill="#86E3BF" d="M18 3L29 14H20A2 2 0 0 1 18 12Z"/>
+</svg></span><span class="tile" style="background:#F1F3F4"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">
+  <path fill="#0F8F6B" d="M7 3H18L29 14V25A4 4 0 0 1 25 29H7A4 4 0 0 1 3 25V7A4 4 0 0 1 7 3Z"/>
+  <path fill="#86E3BF" d="M18 3L29 14H20A2 2 0 0 1 18 12Z"/>
+</svg></span><span class="tile" style="background:#202124"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">
+  <path fill="#0F8F6B" d="M7 3H18L29 14V25A4 4 0 0 1 25 29H7A4 4 0 0 1 3 25V7A4 4 0 0 1 7 3Z"/>
+  <path fill="#86E3BF" d="M18 3L29 14H20A2 2 0 0 1 18 12Z"/>
+</svg></span><span class="tile" style="background:#292A2D"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">
+  <path fill="#0F8F6B" d="M7 3H18L29 14V25A4 4 0 0 1 25 29H7A4 4 0 0 1 3 25V7A4 4 0 0 1 7 3Z"/>
+  <path fill="#86E3BF" d="M18 3L29 14H20A2 2 0 0 1 18 12Z"/>
+</svg></span></div><div class="sizes"><span class="lbl">48px</span><span class="tile" style="background:#FFFFFF"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="48" height="48" aria-hidden="true">
+  <path fill="#0F8F6B" d="M7 3H18L29 14V25A4 4 0 0 1 25 29H7A4 4 0 0 1 3 25V7A4 4 0 0 1 7 3Z"/>
+  <path fill="#86E3BF" d="M18 3L29 14H20A2 2 0 0 1 18 12Z"/>
+</svg></span><span class="tile" style="background:#F1F3F4"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="48" height="48" aria-hidden="true">
+  <path fill="#0F8F6B" d="M7 3H18L29 14V25A4 4 0 0 1 25 29H7A4 4 0 0 1 3 25V7A4 4 0 0 1 7 3Z"/>
+  <path fill="#86E3BF" d="M18 3L29 14H20A2 2 0 0 1 18 12Z"/>
+</svg></span><span class="tile" style="background:#202124"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="48" height="48" aria-hidden="true">
+  <path fill="#0F8F6B" d="M7 3H18L29 14V25A4 4 0 0 1 25 29H7A4 4 0 0 1 3 25V7A4 4 0 0 1 7 3Z"/>
+  <path fill="#86E3BF" d="M18 3L29 14H20A2 2 0 0 1 18 12Z"/>
+</svg></span><span class="tile" style="background:#292A2D"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="48" height="48" aria-hidden="true">
+  <path fill="#0F8F6B" d="M7 3H18L29 14V25A4 4 0 0 1 25 29H7A4 4 0 0 1 3 25V7A4 4 0 0 1 7 3Z"/>
+  <path fill="#86E3BF" d="M18 3L29 14H20A2 2 0 0 1 18 12Z"/>
+</svg></span></div><div class="sizes"><span class="lbl">128px</span><span class="tile big" style="background:#FFFFFF"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="128" height="128" aria-hidden="true">
+  <path fill="#0F8F6B" d="M7 3H18L29 14V25A4 4 0 0 1 25 29H7A4 4 0 0 1 3 25V7A4 4 0 0 1 7 3Z"/>
+  <path fill="#86E3BF" d="M18 3L29 14H20A2 2 0 0 1 18 12Z"/>
+</svg></span><span class="tile big" style="background:#202124"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="128" height="128" aria-hidden="true">
+  <path fill="#0F8F6B" d="M7 3H18L29 14V25A4 4 0 0 1 25 29H7A4 4 0 0 1 3 25V7A4 4 0 0 1 7 3Z"/>
+  <path fill="#86E3BF" d="M18 3L29 14H20A2 2 0 0 1 18 12Z"/>
+</svg></span></div></div>
+  </div>
+</section><section class="mark">
+  <header><h2><span class="key">B</span> Plumb bob</h2>
+  <p class="pair">Best for <b>Plumb</b> · Trueread</p></header>
+  <p class="why">A white line drops into an amber bob inside a deep-teal disc: testing depth and whether a token is on the level. A circle silhouette, unlike any of the four wallet/data brands.</p>
+  <div class="grid">
+    <div class="col"><div class="chrome light"><div class="bar">
+      <span class="nav"></span><span class="nav"></span><span class="nav"></span>
+      <span class="omni">x.com/home</span><span class="ext"></span><span class="ext"></span><span class="btn"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="16" height="16" aria-hidden="true">
+  <circle cx="16" cy="16" r="14" fill="#0B6F78"/>
+  <rect x="14.5" y="4.5" width="3" height="9" rx="1.5" fill="#FFFFFF"/>
+  <path fill="#F2B544" d="M16 12.5L22 19L16 26.5L10 19Z"/>
+</svg></span><span class="ext puzzle"></span><span class="avatar"></span>
+    </div></div><div class="chrome dark"><div class="bar">
+      <span class="nav"></span><span class="nav"></span><span class="nav"></span>
+      <span class="omni">x.com/home</span><span class="ext"></span><span class="ext"></span><span class="btn"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="16" height="16" aria-hidden="true">
+  <circle cx="16" cy="16" r="14" fill="#0B6F78"/>
+  <rect x="14.5" y="4.5" width="3" height="9" rx="1.5" fill="#FFFFFF"/>
+  <path fill="#F2B544" d="M16 12.5L22 19L16 26.5L10 19Z"/>
+</svg></span><span class="ext puzzle"></span><span class="avatar"></span>
+    </div></div>
+      <div class="sizes"><span class="lbl">true 16px ×4</span><canvas class="px" data-mark="b" data-bg="#FFFFFF" width="16" height="16" title="16 device pixels on #FFFFFF, zoomed 4x"></canvas><canvas class="px" data-mark="b" data-bg="#F1F3F4" width="16" height="16" title="16 device pixels on #F1F3F4, zoomed 4x"></canvas><canvas class="px" data-mark="b" data-bg="#202124" width="16" height="16" title="16 device pixels on #202124, zoomed 4x"></canvas><canvas class="px" data-mark="b" data-bg="#292A2D" width="16" height="16" title="16 device pixels on #292A2D, zoomed 4x"></canvas></div>
+    </div>
+    <div class="col"><div class="sizes"><span class="lbl">16px</span><span class="tile" style="background:#FFFFFF"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="16" height="16" aria-hidden="true">
+  <circle cx="16" cy="16" r="14" fill="#0B6F78"/>
+  <rect x="14.5" y="4.5" width="3" height="9" rx="1.5" fill="#FFFFFF"/>
+  <path fill="#F2B544" d="M16 12.5L22 19L16 26.5L10 19Z"/>
+</svg></span><span class="tile" style="background:#F1F3F4"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="16" height="16" aria-hidden="true">
+  <circle cx="16" cy="16" r="14" fill="#0B6F78"/>
+  <rect x="14.5" y="4.5" width="3" height="9" rx="1.5" fill="#FFFFFF"/>
+  <path fill="#F2B544" d="M16 12.5L22 19L16 26.5L10 19Z"/>
+</svg></span><span class="tile" style="background:#202124"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="16" height="16" aria-hidden="true">
+  <circle cx="16" cy="16" r="14" fill="#0B6F78"/>
+  <rect x="14.5" y="4.5" width="3" height="9" rx="1.5" fill="#FFFFFF"/>
+  <path fill="#F2B544" d="M16 12.5L22 19L16 26.5L10 19Z"/>
+</svg></span><span class="tile" style="background:#292A2D"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="16" height="16" aria-hidden="true">
+  <circle cx="16" cy="16" r="14" fill="#0B6F78"/>
+  <rect x="14.5" y="4.5" width="3" height="9" rx="1.5" fill="#FFFFFF"/>
+  <path fill="#F2B544" d="M16 12.5L22 19L16 26.5L10 19Z"/>
+</svg></span></div><div class="sizes"><span class="lbl">32px</span><span class="tile" style="background:#FFFFFF"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">
+  <circle cx="16" cy="16" r="14" fill="#0B6F78"/>
+  <rect x="14.5" y="4.5" width="3" height="9" rx="1.5" fill="#FFFFFF"/>
+  <path fill="#F2B544" d="M16 12.5L22 19L16 26.5L10 19Z"/>
+</svg></span><span class="tile" style="background:#F1F3F4"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">
+  <circle cx="16" cy="16" r="14" fill="#0B6F78"/>
+  <rect x="14.5" y="4.5" width="3" height="9" rx="1.5" fill="#FFFFFF"/>
+  <path fill="#F2B544" d="M16 12.5L22 19L16 26.5L10 19Z"/>
+</svg></span><span class="tile" style="background:#202124"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">
+  <circle cx="16" cy="16" r="14" fill="#0B6F78"/>
+  <rect x="14.5" y="4.5" width="3" height="9" rx="1.5" fill="#FFFFFF"/>
+  <path fill="#F2B544" d="M16 12.5L22 19L16 26.5L10 19Z"/>
+</svg></span><span class="tile" style="background:#292A2D"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">
+  <circle cx="16" cy="16" r="14" fill="#0B6F78"/>
+  <rect x="14.5" y="4.5" width="3" height="9" rx="1.5" fill="#FFFFFF"/>
+  <path fill="#F2B544" d="M16 12.5L22 19L16 26.5L10 19Z"/>
+</svg></span></div><div class="sizes"><span class="lbl">48px</span><span class="tile" style="background:#FFFFFF"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="48" height="48" aria-hidden="true">
+  <circle cx="16" cy="16" r="14" fill="#0B6F78"/>
+  <rect x="14.5" y="4.5" width="3" height="9" rx="1.5" fill="#FFFFFF"/>
+  <path fill="#F2B544" d="M16 12.5L22 19L16 26.5L10 19Z"/>
+</svg></span><span class="tile" style="background:#F1F3F4"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="48" height="48" aria-hidden="true">
+  <circle cx="16" cy="16" r="14" fill="#0B6F78"/>
+  <rect x="14.5" y="4.5" width="3" height="9" rx="1.5" fill="#FFFFFF"/>
+  <path fill="#F2B544" d="M16 12.5L22 19L16 26.5L10 19Z"/>
+</svg></span><span class="tile" style="background:#202124"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="48" height="48" aria-hidden="true">
+  <circle cx="16" cy="16" r="14" fill="#0B6F78"/>
+  <rect x="14.5" y="4.5" width="3" height="9" rx="1.5" fill="#FFFFFF"/>
+  <path fill="#F2B544" d="M16 12.5L22 19L16 26.5L10 19Z"/>
+</svg></span><span class="tile" style="background:#292A2D"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="48" height="48" aria-hidden="true">
+  <circle cx="16" cy="16" r="14" fill="#0B6F78"/>
+  <rect x="14.5" y="4.5" width="3" height="9" rx="1.5" fill="#FFFFFF"/>
+  <path fill="#F2B544" d="M16 12.5L22 19L16 26.5L10 19Z"/>
+</svg></span></div><div class="sizes"><span class="lbl">128px</span><span class="tile big" style="background:#FFFFFF"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="128" height="128" aria-hidden="true">
+  <circle cx="16" cy="16" r="14" fill="#0B6F78"/>
+  <rect x="14.5" y="4.5" width="3" height="9" rx="1.5" fill="#FFFFFF"/>
+  <path fill="#F2B544" d="M16 12.5L22 19L16 26.5L10 19Z"/>
+</svg></span><span class="tile big" style="background:#202124"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="128" height="128" aria-hidden="true">
+  <circle cx="16" cy="16" r="14" fill="#0B6F78"/>
+  <rect x="14.5" y="4.5" width="3" height="9" rx="1.5" fill="#FFFFFF"/>
+  <path fill="#F2B544" d="M16 12.5L22 19L16 26.5L10 19Z"/>
+</svg></span></div></div>
+  </div>
+</section><section class="mark">
+  <header><h2><span class="key">C</span> Hover card + tick</h2>
+  <p class="pair">Best for <b>Cinch</b> · Trueread · Readout</p></header>
+  <p class="why">The product itself as the mark: a warm-amber hover card with a tail pointing at what you hovered, and a heavy ink check. Reads as &quot;checked, it is fine&quot; without any words.</p>
+  <div class="grid">
+    <div class="col"><div class="chrome light"><div class="bar">
+      <span class="nav"></span><span class="nav"></span><span class="nav"></span>
+      <span class="omni">x.com/home</span><span class="ext"></span><span class="ext"></span><span class="btn"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="16" height="16" aria-hidden="true">
+  <path fill="#E8A23A" d="M9 3H23A6 6 0 0 1 29 9V18A6 6 0 0 1 23 24H14L8 29.5V24A6 6 0 0 1 3 18V9A6 6 0 0 1 9 3Z"/>
+  <path fill="none" stroke="#1B1F24" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" d="M10.5 13.5L14.5 17.5L21.5 10"/>
+</svg></span><span class="ext puzzle"></span><span class="avatar"></span>
+    </div></div><div class="chrome dark"><div class="bar">
+      <span class="nav"></span><span class="nav"></span><span class="nav"></span>
+      <span class="omni">x.com/home</span><span class="ext"></span><span class="ext"></span><span class="btn"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="16" height="16" aria-hidden="true">
+  <path fill="#E8A23A" d="M9 3H23A6 6 0 0 1 29 9V18A6 6 0 0 1 23 24H14L8 29.5V24A6 6 0 0 1 3 18V9A6 6 0 0 1 9 3Z"/>
+  <path fill="none" stroke="#1B1F24" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" d="M10.5 13.5L14.5 17.5L21.5 10"/>
+</svg></span><span class="ext puzzle"></span><span class="avatar"></span>
+    </div></div>
+      <div class="sizes"><span class="lbl">true 16px ×4</span><canvas class="px" data-mark="c" data-bg="#FFFFFF" width="16" height="16" title="16 device pixels on #FFFFFF, zoomed 4x"></canvas><canvas class="px" data-mark="c" data-bg="#F1F3F4" width="16" height="16" title="16 device pixels on #F1F3F4, zoomed 4x"></canvas><canvas class="px" data-mark="c" data-bg="#202124" width="16" height="16" title="16 device pixels on #202124, zoomed 4x"></canvas><canvas class="px" data-mark="c" data-bg="#292A2D" width="16" height="16" title="16 device pixels on #292A2D, zoomed 4x"></canvas></div>
+    </div>
+    <div class="col"><div class="sizes"><span class="lbl">16px</span><span class="tile" style="background:#FFFFFF"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="16" height="16" aria-hidden="true">
+  <path fill="#E8A23A" d="M9 3H23A6 6 0 0 1 29 9V18A6 6 0 0 1 23 24H14L8 29.5V24A6 6 0 0 1 3 18V9A6 6 0 0 1 9 3Z"/>
+  <path fill="none" stroke="#1B1F24" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" d="M10.5 13.5L14.5 17.5L21.5 10"/>
+</svg></span><span class="tile" style="background:#F1F3F4"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="16" height="16" aria-hidden="true">
+  <path fill="#E8A23A" d="M9 3H23A6 6 0 0 1 29 9V18A6 6 0 0 1 23 24H14L8 29.5V24A6 6 0 0 1 3 18V9A6 6 0 0 1 9 3Z"/>
+  <path fill="none" stroke="#1B1F24" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" d="M10.5 13.5L14.5 17.5L21.5 10"/>
+</svg></span><span class="tile" style="background:#202124"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="16" height="16" aria-hidden="true">
+  <path fill="#E8A23A" d="M9 3H23A6 6 0 0 1 29 9V18A6 6 0 0 1 23 24H14L8 29.5V24A6 6 0 0 1 3 18V9A6 6 0 0 1 9 3Z"/>
+  <path fill="none" stroke="#1B1F24" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" d="M10.5 13.5L14.5 17.5L21.5 10"/>
+</svg></span><span class="tile" style="background:#292A2D"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="16" height="16" aria-hidden="true">
+  <path fill="#E8A23A" d="M9 3H23A6 6 0 0 1 29 9V18A6 6 0 0 1 23 24H14L8 29.5V24A6 6 0 0 1 3 18V9A6 6 0 0 1 9 3Z"/>
+  <path fill="none" stroke="#1B1F24" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" d="M10.5 13.5L14.5 17.5L21.5 10"/>
+</svg></span></div><div class="sizes"><span class="lbl">32px</span><span class="tile" style="background:#FFFFFF"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">
+  <path fill="#E8A23A" d="M9 3H23A6 6 0 0 1 29 9V18A6 6 0 0 1 23 24H14L8 29.5V24A6 6 0 0 1 3 18V9A6 6 0 0 1 9 3Z"/>
+  <path fill="none" stroke="#1B1F24" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" d="M10.5 13.5L14.5 17.5L21.5 10"/>
+</svg></span><span class="tile" style="background:#F1F3F4"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">
+  <path fill="#E8A23A" d="M9 3H23A6 6 0 0 1 29 9V18A6 6 0 0 1 23 24H14L8 29.5V24A6 6 0 0 1 3 18V9A6 6 0 0 1 9 3Z"/>
+  <path fill="none" stroke="#1B1F24" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" d="M10.5 13.5L14.5 17.5L21.5 10"/>
+</svg></span><span class="tile" style="background:#202124"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">
+  <path fill="#E8A23A" d="M9 3H23A6 6 0 0 1 29 9V18A6 6 0 0 1 23 24H14L8 29.5V24A6 6 0 0 1 3 18V9A6 6 0 0 1 9 3Z"/>
+  <path fill="none" stroke="#1B1F24" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" d="M10.5 13.5L14.5 17.5L21.5 10"/>
+</svg></span><span class="tile" style="background:#292A2D"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">
+  <path fill="#E8A23A" d="M9 3H23A6 6 0 0 1 29 9V18A6 6 0 0 1 23 24H14L8 29.5V24A6 6 0 0 1 3 18V9A6 6 0 0 1 9 3Z"/>
+  <path fill="none" stroke="#1B1F24" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" d="M10.5 13.5L14.5 17.5L21.5 10"/>
+</svg></span></div><div class="sizes"><span class="lbl">48px</span><span class="tile" style="background:#FFFFFF"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="48" height="48" aria-hidden="true">
+  <path fill="#E8A23A" d="M9 3H23A6 6 0 0 1 29 9V18A6 6 0 0 1 23 24H14L8 29.5V24A6 6 0 0 1 3 18V9A6 6 0 0 1 9 3Z"/>
+  <path fill="none" stroke="#1B1F24" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" d="M10.5 13.5L14.5 17.5L21.5 10"/>
+</svg></span><span class="tile" style="background:#F1F3F4"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="48" height="48" aria-hidden="true">
+  <path fill="#E8A23A" d="M9 3H23A6 6 0 0 1 29 9V18A6 6 0 0 1 23 24H14L8 29.5V24A6 6 0 0 1 3 18V9A6 6 0 0 1 9 3Z"/>
+  <path fill="none" stroke="#1B1F24" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" d="M10.5 13.5L14.5 17.5L21.5 10"/>
+</svg></span><span class="tile" style="background:#202124"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="48" height="48" aria-hidden="true">
+  <path fill="#E8A23A" d="M9 3H23A6 6 0 0 1 29 9V18A6 6 0 0 1 23 24H14L8 29.5V24A6 6 0 0 1 3 18V9A6 6 0 0 1 9 3Z"/>
+  <path fill="none" stroke="#1B1F24" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" d="M10.5 13.5L14.5 17.5L21.5 10"/>
+</svg></span><span class="tile" style="background:#292A2D"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="48" height="48" aria-hidden="true">
+  <path fill="#E8A23A" d="M9 3H23A6 6 0 0 1 29 9V18A6 6 0 0 1 23 24H14L8 29.5V24A6 6 0 0 1 3 18V9A6 6 0 0 1 9 3Z"/>
+  <path fill="none" stroke="#1B1F24" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" d="M10.5 13.5L14.5 17.5L21.5 10"/>
+</svg></span></div><div class="sizes"><span class="lbl">128px</span><span class="tile big" style="background:#FFFFFF"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="128" height="128" aria-hidden="true">
+  <path fill="#E8A23A" d="M9 3H23A6 6 0 0 1 29 9V18A6 6 0 0 1 23 24H14L8 29.5V24A6 6 0 0 1 3 18V9A6 6 0 0 1 9 3Z"/>
+  <path fill="none" stroke="#1B1F24" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" d="M10.5 13.5L14.5 17.5L21.5 10"/>
+</svg></span><span class="tile big" style="background:#202124"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="128" height="128" aria-hidden="true">
+  <path fill="#E8A23A" d="M9 3H23A6 6 0 0 1 29 9V18A6 6 0 0 1 23 24H14L8 29.5V24A6 6 0 0 1 3 18V9A6 6 0 0 1 9 3Z"/>
+  <path fill="none" stroke="#1B1F24" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" d="M10.5 13.5L14.5 17.5L21.5 10"/>
+</svg></span></div></div>
+  </div>
+</section><section class="mark">
+  <header><h2><span class="key">D</span> Copycat behind</h2>
+  <p class="pair">Best for <b>Suss</b> · Cashtell</p></header>
+  <p class="why">An emerald card stands in front of a tilted amber card, separated by a clean gap: the real token caught in front of the impostor sharing its ticker. The cream dot marks the one meant.</p>
+  <div class="grid">
+    <div class="col"><div class="chrome light"><div class="bar">
+      <span class="nav"></span><span class="nav"></span><span class="nav"></span>
+      <span class="omni">x.com/home</span><span class="ext"></span><span class="ext"></span><span class="btn"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="16" height="16" aria-hidden="true">
+  <mask id="gap62"><rect width="32" height="32" fill="#FFF"/><rect x="0.5" y="7.5" width="22" height="24" rx="6" fill="#000"/></mask>
+  <g mask="url(#gap62)"><rect x="12" y="2" width="17" height="21" rx="4" fill="#E79A1F" transform="rotate(12 20.5 12.5)"/></g>
+  <rect x="3" y="10" width="17" height="19" rx="4" fill="#0F8F6B"/>
+  <circle cx="11.5" cy="19.5" r="3.5" fill="#FFF4DC"/>
+</svg></span><span class="ext puzzle"></span><span class="avatar"></span>
+    </div></div><div class="chrome dark"><div class="bar">
+      <span class="nav"></span><span class="nav"></span><span class="nav"></span>
+      <span class="omni">x.com/home</span><span class="ext"></span><span class="ext"></span><span class="btn"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="16" height="16" aria-hidden="true">
+  <mask id="gap63"><rect width="32" height="32" fill="#FFF"/><rect x="0.5" y="7.5" width="22" height="24" rx="6" fill="#000"/></mask>
+  <g mask="url(#gap63)"><rect x="12" y="2" width="17" height="21" rx="4" fill="#E79A1F" transform="rotate(12 20.5 12.5)"/></g>
+  <rect x="3" y="10" width="17" height="19" rx="4" fill="#0F8F6B"/>
+  <circle cx="11.5" cy="19.5" r="3.5" fill="#FFF4DC"/>
+</svg></span><span class="ext puzzle"></span><span class="avatar"></span>
+    </div></div>
+      <div class="sizes"><span class="lbl">true 16px ×4</span><canvas class="px" data-mark="d" data-bg="#FFFFFF" width="16" height="16" title="16 device pixels on #FFFFFF, zoomed 4x"></canvas><canvas class="px" data-mark="d" data-bg="#F1F3F4" width="16" height="16" title="16 device pixels on #F1F3F4, zoomed 4x"></canvas><canvas class="px" data-mark="d" data-bg="#202124" width="16" height="16" title="16 device pixels on #202124, zoomed 4x"></canvas><canvas class="px" data-mark="d" data-bg="#292A2D" width="16" height="16" title="16 device pixels on #292A2D, zoomed 4x"></canvas></div>
+    </div>
+    <div class="col"><div class="sizes"><span class="lbl">16px</span><span class="tile" style="background:#FFFFFF"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="16" height="16" aria-hidden="true">
+  <mask id="gap48"><rect width="32" height="32" fill="#FFF"/><rect x="0.5" y="7.5" width="22" height="24" rx="6" fill="#000"/></mask>
+  <g mask="url(#gap48)"><rect x="12" y="2" width="17" height="21" rx="4" fill="#E79A1F" transform="rotate(12 20.5 12.5)"/></g>
+  <rect x="3" y="10" width="17" height="19" rx="4" fill="#0F8F6B"/>
+  <circle cx="11.5" cy="19.5" r="3.5" fill="#FFF4DC"/>
+</svg></span><span class="tile" style="background:#F1F3F4"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="16" height="16" aria-hidden="true">
+  <mask id="gap49"><rect width="32" height="32" fill="#FFF"/><rect x="0.5" y="7.5" width="22" height="24" rx="6" fill="#000"/></mask>
+  <g mask="url(#gap49)"><rect x="12" y="2" width="17" height="21" rx="4" fill="#E79A1F" transform="rotate(12 20.5 12.5)"/></g>
+  <rect x="3" y="10" width="17" height="19" rx="4" fill="#0F8F6B"/>
+  <circle cx="11.5" cy="19.5" r="3.5" fill="#FFF4DC"/>
+</svg></span><span class="tile" style="background:#202124"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="16" height="16" aria-hidden="true">
+  <mask id="gap50"><rect width="32" height="32" fill="#FFF"/><rect x="0.5" y="7.5" width="22" height="24" rx="6" fill="#000"/></mask>
+  <g mask="url(#gap50)"><rect x="12" y="2" width="17" height="21" rx="4" fill="#E79A1F" transform="rotate(12 20.5 12.5)"/></g>
+  <rect x="3" y="10" width="17" height="19" rx="4" fill="#0F8F6B"/>
+  <circle cx="11.5" cy="19.5" r="3.5" fill="#FFF4DC"/>
+</svg></span><span class="tile" style="background:#292A2D"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="16" height="16" aria-hidden="true">
+  <mask id="gap51"><rect width="32" height="32" fill="#FFF"/><rect x="0.5" y="7.5" width="22" height="24" rx="6" fill="#000"/></mask>
+  <g mask="url(#gap51)"><rect x="12" y="2" width="17" height="21" rx="4" fill="#E79A1F" transform="rotate(12 20.5 12.5)"/></g>
+  <rect x="3" y="10" width="17" height="19" rx="4" fill="#0F8F6B"/>
+  <circle cx="11.5" cy="19.5" r="3.5" fill="#FFF4DC"/>
+</svg></span></div><div class="sizes"><span class="lbl">32px</span><span class="tile" style="background:#FFFFFF"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">
+  <mask id="gap52"><rect width="32" height="32" fill="#FFF"/><rect x="0.5" y="7.5" width="22" height="24" rx="6" fill="#000"/></mask>
+  <g mask="url(#gap52)"><rect x="12" y="2" width="17" height="21" rx="4" fill="#E79A1F" transform="rotate(12 20.5 12.5)"/></g>
+  <rect x="3" y="10" width="17" height="19" rx="4" fill="#0F8F6B"/>
+  <circle cx="11.5" cy="19.5" r="3.5" fill="#FFF4DC"/>
+</svg></span><span class="tile" style="background:#F1F3F4"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">
+  <mask id="gap53"><rect width="32" height="32" fill="#FFF"/><rect x="0.5" y="7.5" width="22" height="24" rx="6" fill="#000"/></mask>
+  <g mask="url(#gap53)"><rect x="12" y="2" width="17" height="21" rx="4" fill="#E79A1F" transform="rotate(12 20.5 12.5)"/></g>
+  <rect x="3" y="10" width="17" height="19" rx="4" fill="#0F8F6B"/>
+  <circle cx="11.5" cy="19.5" r="3.5" fill="#FFF4DC"/>
+</svg></span><span class="tile" style="background:#202124"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">
+  <mask id="gap54"><rect width="32" height="32" fill="#FFF"/><rect x="0.5" y="7.5" width="22" height="24" rx="6" fill="#000"/></mask>
+  <g mask="url(#gap54)"><rect x="12" y="2" width="17" height="21" rx="4" fill="#E79A1F" transform="rotate(12 20.5 12.5)"/></g>
+  <rect x="3" y="10" width="17" height="19" rx="4" fill="#0F8F6B"/>
+  <circle cx="11.5" cy="19.5" r="3.5" fill="#FFF4DC"/>
+</svg></span><span class="tile" style="background:#292A2D"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">
+  <mask id="gap55"><rect width="32" height="32" fill="#FFF"/><rect x="0.5" y="7.5" width="22" height="24" rx="6" fill="#000"/></mask>
+  <g mask="url(#gap55)"><rect x="12" y="2" width="17" height="21" rx="4" fill="#E79A1F" transform="rotate(12 20.5 12.5)"/></g>
+  <rect x="3" y="10" width="17" height="19" rx="4" fill="#0F8F6B"/>
+  <circle cx="11.5" cy="19.5" r="3.5" fill="#FFF4DC"/>
+</svg></span></div><div class="sizes"><span class="lbl">48px</span><span class="tile" style="background:#FFFFFF"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="48" height="48" aria-hidden="true">
+  <mask id="gap56"><rect width="32" height="32" fill="#FFF"/><rect x="0.5" y="7.5" width="22" height="24" rx="6" fill="#000"/></mask>
+  <g mask="url(#gap56)"><rect x="12" y="2" width="17" height="21" rx="4" fill="#E79A1F" transform="rotate(12 20.5 12.5)"/></g>
+  <rect x="3" y="10" width="17" height="19" rx="4" fill="#0F8F6B"/>
+  <circle cx="11.5" cy="19.5" r="3.5" fill="#FFF4DC"/>
+</svg></span><span class="tile" style="background:#F1F3F4"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="48" height="48" aria-hidden="true">
+  <mask id="gap57"><rect width="32" height="32" fill="#FFF"/><rect x="0.5" y="7.5" width="22" height="24" rx="6" fill="#000"/></mask>
+  <g mask="url(#gap57)"><rect x="12" y="2" width="17" height="21" rx="4" fill="#E79A1F" transform="rotate(12 20.5 12.5)"/></g>
+  <rect x="3" y="10" width="17" height="19" rx="4" fill="#0F8F6B"/>
+  <circle cx="11.5" cy="19.5" r="3.5" fill="#FFF4DC"/>
+</svg></span><span class="tile" style="background:#202124"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="48" height="48" aria-hidden="true">
+  <mask id="gap58"><rect width="32" height="32" fill="#FFF"/><rect x="0.5" y="7.5" width="22" height="24" rx="6" fill="#000"/></mask>
+  <g mask="url(#gap58)"><rect x="12" y="2" width="17" height="21" rx="4" fill="#E79A1F" transform="rotate(12 20.5 12.5)"/></g>
+  <rect x="3" y="10" width="17" height="19" rx="4" fill="#0F8F6B"/>
+  <circle cx="11.5" cy="19.5" r="3.5" fill="#FFF4DC"/>
+</svg></span><span class="tile" style="background:#292A2D"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="48" height="48" aria-hidden="true">
+  <mask id="gap59"><rect width="32" height="32" fill="#FFF"/><rect x="0.5" y="7.5" width="22" height="24" rx="6" fill="#000"/></mask>
+  <g mask="url(#gap59)"><rect x="12" y="2" width="17" height="21" rx="4" fill="#E79A1F" transform="rotate(12 20.5 12.5)"/></g>
+  <rect x="3" y="10" width="17" height="19" rx="4" fill="#0F8F6B"/>
+  <circle cx="11.5" cy="19.5" r="3.5" fill="#FFF4DC"/>
+</svg></span></div><div class="sizes"><span class="lbl">128px</span><span class="tile big" style="background:#FFFFFF"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="128" height="128" aria-hidden="true">
+  <mask id="gap60"><rect width="32" height="32" fill="#FFF"/><rect x="0.5" y="7.5" width="22" height="24" rx="6" fill="#000"/></mask>
+  <g mask="url(#gap60)"><rect x="12" y="2" width="17" height="21" rx="4" fill="#E79A1F" transform="rotate(12 20.5 12.5)"/></g>
+  <rect x="3" y="10" width="17" height="19" rx="4" fill="#0F8F6B"/>
+  <circle cx="11.5" cy="19.5" r="3.5" fill="#FFF4DC"/>
+</svg></span><span class="tile big" style="background:#202124"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="128" height="128" aria-hidden="true">
+  <mask id="gap61"><rect width="32" height="32" fill="#FFF"/><rect x="0.5" y="7.5" width="22" height="24" rx="6" fill="#000"/></mask>
+  <g mask="url(#gap61)"><rect x="12" y="2" width="17" height="21" rx="4" fill="#E79A1F" transform="rotate(12 20.5 12.5)"/></g>
+  <rect x="3" y="10" width="17" height="19" rx="4" fill="#0F8F6B"/>
+  <circle cx="11.5" cy="19.5" r="3.5" fill="#FFF4DC"/>
+</svg></span></div></div>
+  </div>
+</section><section class="mark">
+  <header><h2><span class="key">E</span> Readout bracket</h2>
+  <p class="pair">Best for <b>Readout</b> · Plumb · Trueread</p></header>
+  <p class="why">Heavy teal brackets frame an amber dot: a precision readout, a caliper closed on one thing. No container, so it is the lightest silhouette in a crowded toolbar.</p>
+  <div class="grid">
+    <div class="col"><div class="chrome light"><div class="bar">
+      <span class="nav"></span><span class="nav"></span><span class="nav"></span>
+      <span class="omni">x.com/home</span><span class="ext"></span><span class="ext"></span><span class="btn"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="16" height="16" aria-hidden="true">
+  <path fill="none" stroke="#12A386" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" d="M10.5 5.5H5.5V26.5H10.5M21.5 5.5H26.5V26.5H21.5"/>
+  <circle cx="16" cy="16" r="4.5" fill="#E79A1F"/>
+</svg></span><span class="ext puzzle"></span><span class="avatar"></span>
+    </div></div><div class="chrome dark"><div class="bar">
+      <span class="nav"></span><span class="nav"></span><span class="nav"></span>
+      <span class="omni">x.com/home</span><span class="ext"></span><span class="ext"></span><span class="btn"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="16" height="16" aria-hidden="true">
+  <path fill="none" stroke="#12A386" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" d="M10.5 5.5H5.5V26.5H10.5M21.5 5.5H26.5V26.5H21.5"/>
+  <circle cx="16" cy="16" r="4.5" fill="#E79A1F"/>
+</svg></span><span class="ext puzzle"></span><span class="avatar"></span>
+    </div></div>
+      <div class="sizes"><span class="lbl">true 16px ×4</span><canvas class="px" data-mark="e" data-bg="#FFFFFF" width="16" height="16" title="16 device pixels on #FFFFFF, zoomed 4x"></canvas><canvas class="px" data-mark="e" data-bg="#F1F3F4" width="16" height="16" title="16 device pixels on #F1F3F4, zoomed 4x"></canvas><canvas class="px" data-mark="e" data-bg="#202124" width="16" height="16" title="16 device pixels on #202124, zoomed 4x"></canvas><canvas class="px" data-mark="e" data-bg="#292A2D" width="16" height="16" title="16 device pixels on #292A2D, zoomed 4x"></canvas></div>
+    </div>
+    <div class="col"><div class="sizes"><span class="lbl">16px</span><span class="tile" style="background:#FFFFFF"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="16" height="16" aria-hidden="true">
+  <path fill="none" stroke="#12A386" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" d="M10.5 5.5H5.5V26.5H10.5M21.5 5.5H26.5V26.5H21.5"/>
+  <circle cx="16" cy="16" r="4.5" fill="#E79A1F"/>
+</svg></span><span class="tile" style="background:#F1F3F4"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="16" height="16" aria-hidden="true">
+  <path fill="none" stroke="#12A386" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" d="M10.5 5.5H5.5V26.5H10.5M21.5 5.5H26.5V26.5H21.5"/>
+  <circle cx="16" cy="16" r="4.5" fill="#E79A1F"/>
+</svg></span><span class="tile" style="background:#202124"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="16" height="16" aria-hidden="true">
+  <path fill="none" stroke="#12A386" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" d="M10.5 5.5H5.5V26.5H10.5M21.5 5.5H26.5V26.5H21.5"/>
+  <circle cx="16" cy="16" r="4.5" fill="#E79A1F"/>
+</svg></span><span class="tile" style="background:#292A2D"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="16" height="16" aria-hidden="true">
+  <path fill="none" stroke="#12A386" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" d="M10.5 5.5H5.5V26.5H10.5M21.5 5.5H26.5V26.5H21.5"/>
+  <circle cx="16" cy="16" r="4.5" fill="#E79A1F"/>
+</svg></span></div><div class="sizes"><span class="lbl">32px</span><span class="tile" style="background:#FFFFFF"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">
+  <path fill="none" stroke="#12A386" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" d="M10.5 5.5H5.5V26.5H10.5M21.5 5.5H26.5V26.5H21.5"/>
+  <circle cx="16" cy="16" r="4.5" fill="#E79A1F"/>
+</svg></span><span class="tile" style="background:#F1F3F4"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">
+  <path fill="none" stroke="#12A386" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" d="M10.5 5.5H5.5V26.5H10.5M21.5 5.5H26.5V26.5H21.5"/>
+  <circle cx="16" cy="16" r="4.5" fill="#E79A1F"/>
+</svg></span><span class="tile" style="background:#202124"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">
+  <path fill="none" stroke="#12A386" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" d="M10.5 5.5H5.5V26.5H10.5M21.5 5.5H26.5V26.5H21.5"/>
+  <circle cx="16" cy="16" r="4.5" fill="#E79A1F"/>
+</svg></span><span class="tile" style="background:#292A2D"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">
+  <path fill="none" stroke="#12A386" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" d="M10.5 5.5H5.5V26.5H10.5M21.5 5.5H26.5V26.5H21.5"/>
+  <circle cx="16" cy="16" r="4.5" fill="#E79A1F"/>
+</svg></span></div><div class="sizes"><span class="lbl">48px</span><span class="tile" style="background:#FFFFFF"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="48" height="48" aria-hidden="true">
+  <path fill="none" stroke="#12A386" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" d="M10.5 5.5H5.5V26.5H10.5M21.5 5.5H26.5V26.5H21.5"/>
+  <circle cx="16" cy="16" r="4.5" fill="#E79A1F"/>
+</svg></span><span class="tile" style="background:#F1F3F4"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="48" height="48" aria-hidden="true">
+  <path fill="none" stroke="#12A386" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" d="M10.5 5.5H5.5V26.5H10.5M21.5 5.5H26.5V26.5H21.5"/>
+  <circle cx="16" cy="16" r="4.5" fill="#E79A1F"/>
+</svg></span><span class="tile" style="background:#202124"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="48" height="48" aria-hidden="true">
+  <path fill="none" stroke="#12A386" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" d="M10.5 5.5H5.5V26.5H10.5M21.5 5.5H26.5V26.5H21.5"/>
+  <circle cx="16" cy="16" r="4.5" fill="#E79A1F"/>
+</svg></span><span class="tile" style="background:#292A2D"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="48" height="48" aria-hidden="true">
+  <path fill="none" stroke="#12A386" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" d="M10.5 5.5H5.5V26.5H10.5M21.5 5.5H26.5V26.5H21.5"/>
+  <circle cx="16" cy="16" r="4.5" fill="#E79A1F"/>
+</svg></span></div><div class="sizes"><span class="lbl">128px</span><span class="tile big" style="background:#FFFFFF"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="128" height="128" aria-hidden="true">
+  <path fill="none" stroke="#12A386" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" d="M10.5 5.5H5.5V26.5H10.5M21.5 5.5H26.5V26.5H21.5"/>
+  <circle cx="16" cy="16" r="4.5" fill="#E79A1F"/>
+</svg></span><span class="tile big" style="background:#202124"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="128" height="128" aria-hidden="true">
+  <path fill="none" stroke="#12A386" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" d="M10.5 5.5H5.5V26.5H10.5M21.5 5.5H26.5V26.5H21.5"/>
+  <circle cx="16" cy="16" r="4.5" fill="#E79A1F"/>
+</svg></span></div></div>
+  </div>
+</section>
+<p class="note">* marks the name each mark was drawn for. Palette: emerald #0F8F6B, deep teal #0B6F78, bright teal #12A386, amber #E79A1F / #E8A23A / #F2B544, mint #86E3BF, cream #FFF4DC, ink #1B1F24. Source files: mark-a.svg to mark-e.svg beside this page.</p>
+</main>
+<script>
+const SRC = {"a": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" width=\"32\" height=\"32\"> <title>Mark A: peeled corner</title> <path fill=\"#0F8F6B\" d=\"M7 3H18L29 14V25A4 4 0 0 1 25 29H7A4 4 0 0 1 3 25V7A4 4 0 0 1 7 3Z\"/> <path fill=\"#86E3BF\" d=\"M18 3L29 14H20A2 2 0 0 1 18 12Z\"/> </svg> ", "b": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" width=\"32\" height=\"32\"> <title>Mark B: plumb bob</title> <circle cx=\"16\" cy=\"16\" r=\"14\" fill=\"#0B6F78\"/> <rect x=\"14.5\" y=\"4.5\" width=\"3\" height=\"9\" rx=\"1.5\" fill=\"#FFFFFF\"/> <path fill=\"#F2B544\" d=\"M16 12.5L22 19L16 26.5L10 19Z\"/> </svg> ", "c": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" width=\"32\" height=\"32\"> <title>Mark C: hover card with tick</title> <path fill=\"#E8A23A\" d=\"M9 3H23A6 6 0 0 1 29 9V18A6 6 0 0 1 23 24H14L8 29.5V24A6 6 0 0 1 3 18V9A6 6 0 0 1 9 3Z\"/> <path fill=\"none\" stroke=\"#1B1F24\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M10.5 13.5L14.5 17.5L21.5 10\"/> </svg> ", "d": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" width=\"32\" height=\"32\"> <title>Mark D: real card in front of a copycat</title> <mask id=\"gap\"><rect width=\"32\" height=\"32\" fill=\"#FFF\"/><rect x=\"0.5\" y=\"7.5\" width=\"22\" height=\"24\" rx=\"6\" fill=\"#000\"/></mask> <g mask=\"url(#gap)\"><rect x=\"12\" y=\"2\" width=\"17\" height=\"21\" rx=\"4\" fill=\"#E79A1F\" transform=\"rotate(12 20.5 12.5)\"/></g> <rect x=\"3\" y=\"10\" width=\"17\" height=\"19\" rx=\"4\" fill=\"#0F8F6B\"/> <circle cx=\"11.5\" cy=\"19.5\" r=\"3.5\" fill=\"#FFF4DC\"/> </svg> ", "e": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" width=\"32\" height=\"32\"> <title>Mark E: readout bracket</title> <path fill=\"none\" stroke=\"#12A386\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M10.5 5.5H5.5V26.5H10.5M21.5 5.5H26.5V26.5H21.5\"/> <circle cx=\"16\" cy=\"16\" r=\"4.5\" fill=\"#E79A1F\"/> </svg> "};
+document.querySelectorAll('canvas.px').forEach(c => {
+  const ctx = c.getContext('2d'), img = new Image();
+  img.onload = () => { ctx.fillStyle = c.dataset.bg; ctx.fillRect(0,0,16,16); ctx.drawImage(img,0,0,16,16); };
+  img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(SRC[c.dataset.mark]);
+});
+</script>
+</body></html>
